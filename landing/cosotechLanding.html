@@ -1,0 +1,3301 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosotech | Automatización & Desarrollo de Software</title>
+
+    <!-- Google Fonts estables (Fredoka reemplaza a Gliker sin errores 500) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ==================== VARIABLES & RESET ==================== */
+      :root {
+        --obsidian-950: #0b090c;
+        --obsidian-900: #141016;
+        --obsidian-800: #221b26;
+        --border-dark: #2b1b24;
+        --burgundy-950: #2e0711;
+        --burgundy-900: #450b1a;
+        --burgundy-800: #6d142a;
+        --burgundy-700: #8a1b36;
+        --burgundy-600: #a82043;
+        --burgundy-500: #c93459;
+        --burgundy-400: #f43f5e;
+        --burgundy-300: #fda4af;
+        --burgundy-200: #fecdd3;
+        --burgundy-100: #ffe4e6;
+        --cream: #f9f6f7;
+        --zinc-100: #f4f4f5;
+        --zinc-200: #e4e4e7;
+        --zinc-300: #d4d4d8;
+        --zinc-400: #a1a1aa;
+        --zinc-500: #71717a;
+        --emerald-400: #34d399;
+        --emerald-300: #6ee7b7;
+        --emerald-200: #a7f3d0;
+        --emerald-950: #022c22;
+        --rose-400: #fb7185;
+        --rose-500: #f43f5e;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+
+      body {
+        background-color: var(--obsidian-950);
+        color: var(--cream);
+        overflow-x: hidden;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background-color: var(--burgundy-600);
+        color: #ffffff;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      .container-narrow {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .container,
+        .container-narrow {
+          padding: 0 1.5rem;
+        }
+      }
+      @media (min-width: 1024px) {
+        .container,
+        .container-narrow {
+          padding: 0 2rem;
+        }
+      }
+
+      /* ==================== LOGOTIPO TIPOGRAFICO ==================== */
+      .logo-coso {
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-tech {
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        background: linear-gradient(180deg, #98171c 0%, #b02125 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: #b02125;
+        letter-spacing: -0.02em;
+      }
+
+      /* ==================== NAVBAR ==================== */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgba(11, 9, 12, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .navbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 5rem;
+        gap: 0.75rem;
+      }
+
+      .brand-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .brand-icon-box {
+        width: 2.65rem;
+        height: 2.65rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(145deg, #1e1721 0%, #120e14 100%);
+        border: 1px solid rgba(244, 63, 94, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 25px -6px rgba(168, 32, 67, 0.45);
+        transition: transform 0.25s ease;
+      }
+
+      .brand-link:hover .brand-icon-box {
+        transform: scale(1.05);
+      }
+
+      .brand-text-wrap {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-wordmark {
+        font-size: 1.45rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: baseline;
+      }
+
+      @media (min-width: 640px) {
+        .brand-wordmark {
+          font-size: 1.65rem;
+        }
+      }
+
+      .brand-subtitle {
+        font-size: 0.65rem;
+        font-weight: 500;
+        color: var(--zinc-400);
+        letter-spacing: 0.025em;
+        margin-top: 0.2rem;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 1.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--zinc-300);
+      }
+
+      @media (min-width: 1024px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      .nav-links a {
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem;
+        border-radius: 0.75rem;
+        background-color: var(--obsidian-900);
+        border: 1px solid var(--border-dark);
+      }
+
+      .lang-btn {
+        padding: 0.375rem 0.625rem;
+        border-radius: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        background: transparent;
+        color: var(--zinc-400);
+        transition: all 0.2s ease;
+      }
+
+      .lang-btn:hover {
+        color: #ffffff;
+      }
+
+      .lang-btn.active {
+        background-color: var(--burgundy-700);
+        color: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-nav-cta {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.15rem;
+        border-radius: 0.75rem;
+        background-color: var(--burgundy-700);
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        box-shadow: 0 0 30px -8px rgba(168, 32, 67, 0.55);
+        transition:
+          background-color 0.2s ease,
+          transform 0.15s ease;
+      }
+
+      @media (min-width: 640px) {
+        .btn-nav-cta {
+          display: inline-flex;
+        }
+      }
+
+      .btn-nav-cta:hover {
+        background-color: var(--burgundy-600);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.625rem;
+        border-radius: 0.75rem;
+        background-color: var(--obsidian-900);
+        border: 1px solid var(--border-dark);
+        color: var(--zinc-200);
+        cursor: pointer;
+      }
+
+      @media (min-width: 1024px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+      }
+
+      .mobile-menu {
+        background-color: var(--obsidian-900);
+        border-bottom: 1px solid var(--border-dark);
+        padding: 0.5rem 1rem 1.5rem;
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--zinc-200);
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-menu a:hover {
+        background-color: rgba(69, 11, 26, 0.5);
+        color: #ffffff;
+      }
+
+      .mobile-menu .mobile-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.75rem;
+        padding: 0.875rem 1.25rem;
+        background-color: var(--burgundy-700);
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      /* ==================== HERO SECTION ==================== */
+      .hero {
+        position: relative;
+        padding-top: 8rem;
+        padding-bottom: 5rem;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.06) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+        overflow: hidden;
+      }
+
+      @media (min-width: 1024px) {
+        .hero {
+          padding-top: 9.5rem;
+          padding-bottom: 7rem;
+        }
+      }
+
+      .ambient-orb-1 {
+        position: absolute;
+        top: -6rem;
+        left: -6rem;
+        width: 24rem;
+        height: 24rem;
+        border-radius: 50%;
+        background: rgba(109, 20, 42, 0.35);
+        filter: blur(120px);
+        pointer-events: none;
+        animation: pulseSlow 8s ease-in-out infinite;
+      }
+
+      .ambient-orb-2 {
+        position: absolute;
+        top: 30%;
+        right: -6rem;
+        width: 28rem;
+        height: 28rem;
+        border-radius: 50%;
+        background: rgba(168, 32, 67, 0.25);
+        filter: blur(130px);
+        pointer-events: none;
+        animation: pulseSlow 8s ease-in-out infinite;
+      }
+
+      @keyframes pulseSlow {
+        0%,
+        100% {
+          opacity: 0.42;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.68;
+          transform: scale(1.04);
+        }
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 7fr 5fr;
+          gap: 2.5rem;
+        }
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 9999px;
+        background-color: rgba(46, 7, 17, 0.9);
+        border: 1px solid rgba(168, 32, 67, 0.45);
+        color: var(--burgundy-300);
+        font-size: 0.8rem;
+        font-weight: 500;
+        width: fit-content;
+      }
+
+      .ping-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--burgundy-400);
+        box-shadow: 0 0 8px var(--burgundy-400);
+      }
+
+      .hero-headline {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 2rem;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+
+      @media (min-width: 640px) {
+        .hero-headline {
+          font-size: 2.85rem;
+        }
+      }
+      @media (min-width: 1024px) {
+        .hero-headline {
+          font-size: 3.1rem;
+        }
+      }
+
+      .highlight-coso {
+        background: linear-gradient(
+          90deg,
+          var(--burgundy-300),
+          var(--burgundy-400),
+          var(--burgundy-300)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .cultural-card {
+        border-radius: 1rem;
+        background-color: rgba(20, 16, 22, 0.95);
+        border: 1px solid rgba(201, 52, 89, 0.4);
+        padding: 1.15rem 1.25rem;
+        transition: all 0.3s ease;
+      }
+
+      .cultural-card.en-highlight {
+        background-color: rgba(46, 7, 17, 0.92);
+        border-color: rgba(244, 63, 94, 0.7);
+        box-shadow: 0 0 35px -10px rgba(168, 32, 67, 0.55);
+      }
+
+      .cultural-card-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.875rem;
+      }
+
+      .cultural-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.75rem;
+        background-color: rgba(109, 20, 42, 0.8);
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--burgundy-300);
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+      }
+
+      .cultural-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .cultural-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--burgundy-300);
+      }
+
+      .en-pill {
+        padding: 0.125rem 0.5rem;
+        border-radius: 0.375rem;
+        background-color: rgba(138, 27, 54, 0.75);
+        font-size: 0.625rem;
+        font-weight: 700;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .cultural-body {
+        font-size: 0.85rem;
+        color: var(--zinc-300);
+        line-height: 1.55;
+      }
+
+      .hero-subtitle {
+        font-size: 1.05rem;
+        color: var(--zinc-300);
+        line-height: 1.65;
+        max-width: 42rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 0.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .hero-buttons {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        padding: 1rem 1.75rem;
+        border-radius: 1rem;
+        background: linear-gradient(
+          90deg,
+          var(--burgundy-600),
+          var(--burgundy-800)
+        );
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 1rem;
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        box-shadow: 0 0 35px -8px rgba(168, 32, 67, 0.55);
+        transition: all 0.2s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(
+          90deg,
+          var(--burgundy-500),
+          var(--burgundy-700)
+        );
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem 1.75rem;
+        border-radius: 1rem;
+        background-color: var(--obsidian-900);
+        color: var(--zinc-100);
+        font-weight: 600;
+        font-size: 1rem;
+        border: 1px solid var(--border-dark);
+        transition: all 0.2s ease;
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--obsidian-800);
+        border-color: rgba(201, 52, 89, 0.5);
+      }
+
+      /* ==================== MOCKUP PIPELINE DERECHA ==================== */
+      .pipeline-card {
+        border-radius: 1.5rem;
+        background-color: var(--obsidian-900);
+        border: 1px solid var(--border-dark);
+        padding: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(46, 7, 17, 0.9);
+      }
+
+      .pipeline-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .window-dots {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .dot-pink {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+        background-color: var(--burgundy-400);
+      }
+      .dot-gray {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+        background-color: #3f3f46;
+      }
+
+      .pipeline-version {
+        margin-left: 0.5rem;
+        font-size: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--zinc-400);
+      }
+
+      .status-badge {
+        padding: 0.25rem 0.625rem;
+        border-radius: 0.5rem;
+        background-color: rgba(69, 11, 26, 0.9);
+        border: 1px solid rgba(201, 52, 89, 0.35);
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--burgundy-300);
+      }
+
+      .flow-box {
+        border-radius: 1rem;
+        background-color: var(--obsidian-950);
+        border: 1px solid var(--border-dark);
+        padding: 1rem;
+      }
+
+      .flow-box-burgundy {
+        border-radius: 1rem;
+        background: linear-gradient(
+          145deg,
+          var(--burgundy-800),
+          var(--burgundy-900)
+        );
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        padding: 1rem;
+        box-shadow: 0 0 30px -10px rgba(168, 32, 67, 0.5);
+      }
+
+      .flow-box-emerald {
+        border-radius: 1rem;
+        background-color: var(--obsidian-950);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        padding: 1rem;
+      }
+
+      .flow-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.35rem;
+      }
+
+      .tag-mono {
+        font-size: 0.68rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 600;
+      }
+
+      .flow-arrow-wrap {
+        display: flex;
+        justify-content: center;
+        margin: 0.625rem 0;
+      }
+
+      .flow-arrow {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background-color: rgba(109, 20, 42, 0.8);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--burgundy-300);
+      }
+
+      /* ==================== SECCIONES GENERALES ==================== */
+      .section {
+        padding: 5rem 0;
+        border-top: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 1024px) {
+        .section {
+          padding: 7rem 0;
+        }
+      }
+
+      .section-alt {
+        background-color: rgba(20, 16, 22, 0.5);
+      }
+
+      .section-header {
+        max-width: 48rem;
+        margin: 0 auto 4rem;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 0.25rem 0.875rem;
+        border-radius: 9999px;
+        background-color: var(--burgundy-950);
+        border: 1px solid rgba(168, 32, 67, 0.45);
+        color: var(--burgundy-300);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.95rem;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      @media (min-width: 640px) {
+        .section-title {
+          font-size: 2.4rem;
+        }
+      }
+      @media (min-width: 1024px) {
+        .section-title {
+          font-size: 2.85rem;
+        }
+      }
+
+      .section-subtitle {
+        margin-top: 1rem;
+        font-size: 1.05rem;
+        color: var(--zinc-400);
+      }
+
+      /* ==================== SERVICIOS (4 CARDS EN BORDO) ==================== */
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      @media (min-width: 768px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+        }
+      }
+
+      .burgundy-card,
+      .burgundy-card-featured {
+        border-radius: 1.5rem;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .burgundy-card {
+        background: linear-gradient(145deg, #6d142a 0%, #450b1a 100%);
+        border: 1px solid rgba(244, 63, 94, 0.26);
+      }
+
+      .burgundy-card:hover {
+        background: linear-gradient(145deg, #831833 0%, #4e0c1e 100%);
+        border-color: rgba(253, 164, 175, 0.55);
+        transform: translateY(-6px);
+        box-shadow: 0 22px 45px -12px rgba(168, 32, 67, 0.58);
+      }
+
+      .burgundy-card-featured {
+        background: linear-gradient(145deg, #8a1b36 0%, #4a0c1c 100%);
+        border: 1px solid rgba(253, 164, 175, 0.42);
+      }
+
+      .burgundy-card-featured:hover {
+        background: linear-gradient(145deg, #a82043 0%, #570e21 100%);
+        border-color: rgba(255, 205, 210, 0.72);
+        transform: translateY(-6px);
+        box-shadow: 0 25px 50px -12px rgba(244, 63, 94, 0.48);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+      }
+
+      .card-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(253, 164, 175, 0.35);
+        color: var(--burgundy-200);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .card-mono-tag {
+        font-size: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: rgba(253, 164, 175, 0.85);
+      }
+
+      .card-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: #ffffff;
+        margin-bottom: 0.75rem;
+      }
+
+      .card-desc {
+        color: rgba(255, 228, 230, 0.85);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+        color: rgba(255, 228, 230, 0.95);
+        margin-bottom: 2rem;
+      }
+
+      .card-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+      }
+
+      .card-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--burgundy-200);
+        transition: color 0.2s ease;
+      }
+
+      .card-cta:hover {
+        color: #ffffff;
+      }
+
+      /* ==================== POR QUE COSOTECH ==================== */
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .why-grid {
+          grid-template-columns: 5fr 7fr;
+        }
+      }
+
+      .quote-box {
+        padding: 1.25rem;
+        border-radius: 1rem;
+        background-color: rgba(46, 7, 17, 0.8);
+        border: 1px solid rgba(138, 27, 54, 0.45);
+        margin-top: 1.5rem;
+      }
+
+      .diff-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .diff-item {
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background-color: var(--obsidian-900);
+        border: 1px solid var(--border-dark);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color 0.25s ease;
+      }
+
+      @media (min-width: 640px) {
+        .diff-item {
+          flex-direction: row;
+          align-items: flex-start;
+          padding: 1.75rem;
+          gap: 1.25rem;
+        }
+      }
+
+      .diff-item:hover {
+        border-color: rgba(168, 32, 67, 0.55);
+      }
+
+      .diff-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1rem;
+        background-color: rgba(69, 11, 26, 0.9);
+        border: 1px solid rgba(201, 52, 89, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--burgundy-300);
+        flex-shrink: 0;
+      }
+
+      /* ==================== METODOLOGIA ==================== */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .steps-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .step-card {
+        padding: 2rem;
+        border-radius: 1.5rem;
+        background-color: var(--obsidian-900);
+        border: 1px solid var(--border-dark);
+      }
+
+      .step-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      .step-num {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1rem;
+        background: linear-gradient(
+          145deg,
+          var(--burgundy-600),
+          var(--burgundy-900)
+        );
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.125rem;
+        color: #ffffff;
+      }
+
+      /* ==================== CONTACTO & FORMULARIO ==================== */
+      .contact-banner {
+        border-radius: 2rem;
+        background: linear-gradient(
+          145deg,
+          var(--burgundy-800),
+          var(--burgundy-900),
+          var(--burgundy-950)
+        );
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        padding: 1.75rem;
+        box-shadow: 0 25px 50px -12px rgba(46, 7, 17, 0.95);
+      }
+
+      @media (min-width: 640px) {
+        .contact-banner {
+          padding: 2.5rem;
+        }
+      }
+      @media (min-width: 1024px) {
+        .contact-banner {
+          padding: 3.5rem;
+        }
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 3rem;
+        }
+      }
+
+      .contact-form-box {
+        border-radius: 1rem;
+        background-color: rgba(11, 9, 12, 0.92);
+        border: 1px solid var(--border-dark);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .contact-form-box {
+          padding: 2rem;
+        }
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .form-row-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .form-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--zinc-300);
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background-color: var(--obsidian-900);
+        border: 1px solid var(--border-dark);
+        color: #ffffff;
+        font-size: 0.875rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .form-input::placeholder {
+        color: var(--zinc-500);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--burgundy-500);
+        box-shadow: 0 0 0 3px rgba(201, 52, 89, 0.25);
+      }
+
+      .form-input.invalid {
+        border-color: var(--rose-500);
+      }
+
+      .error-msg {
+        font-size: 0.75rem;
+        color: var(--rose-400);
+        margin-top: 0.3rem;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(
+          90deg,
+          var(--burgundy-600),
+          var(--burgundy-800)
+        );
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 1rem;
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+      }
+
+      .btn-submit:hover {
+        background: linear-gradient(
+          90deg,
+          var(--burgundy-500),
+          var(--burgundy-700)
+        );
+      }
+
+      .feedback-box {
+        border-radius: 0.75rem;
+        padding: 1rem;
+        background-color: rgba(2, 44, 34, 0.88);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: var(--emerald-200);
+        font-size: 0.875rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      /* ==================== FOOTER ==================== */
+      .footer {
+        border-top: 1px solid var(--border-dark);
+        background-color: var(--obsidian-950);
+        padding: 3rem 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          flex-direction: row;
+          text-align: left;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        color: var(--zinc-400);
+      }
+
+      .footer-links a:hover {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== NAVBAR FIJA ==================== -->
+    <header class="navbar">
+      <div class="container">
+        <div class="navbar-inner">
+          <!-- Logo Cosotech (Mate C bordó + Bombilla T gris + "Coso" blanco redondeado + "tech" degradado #98171c -> #b02125) -->
+          <a href="#" class="brand-link">
+            <div class="brand-icon-box">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <!-- Mate inclinado (Letra C) en Bordó -->
+                <path
+                  d="M23.5 11.2C19.2 8.2 13.0 9.6 10.2 14.3C7.4 19.0 9.1 25.1 13.8 27.9C17.8 30.3 22.8 29.4 25.8 26.1"
+                  stroke="#8A1B36"
+                  stroke-width="4.4"
+                  stroke-linecap="round"
+                />
+                <!-- Bombilla diagonal (Letra T) en Gris -->
+                <line
+                  x1="16.2"
+                  y1="20.2"
+                  x2="26.8"
+                  y2="8.6"
+                  stroke="#A0A5A9"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="23.2"
+                  y1="5.4"
+                  x2="30.2"
+                  y2="11.8"
+                  stroke="#A0A5A9"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="brand-text-wrap">
+              <span class="brand-wordmark">
+                <span class="logo-coso">Coso</span
+                ><span class="logo-tech">tech</span>
+              </span>
+              <span data-i18n="nav_subtitle" class="brand-subtitle">
+                Automatización & Desarrollo de Software
+              </span>
+            </div>
+          </a>
+
+          <!-- Enlaces Desktop -->
+          <nav class="nav-links">
+            <a href="#servicios" data-i18n="nav_services">Servicios</a>
+            <a href="#diferenciales" data-i18n="nav_why">Por qué Cosotech</a>
+            <a href="#metodologia" data-i18n="nav_method">Metodología</a>
+            <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+          </nav>
+
+          <!-- Controles derecha -->
+          <div class="nav-actions">
+            <div
+              role="group"
+              aria-label="Selector de idioma"
+              class="lang-switch"
+            >
+              <button
+                type="button"
+                id="btn-lang-es"
+                class="lang-btn active"
+                onclick="setLanguage('es')"
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                id="btn-lang-en"
+                class="lang-btn"
+                onclick="setLanguage('en')"
+              >
+                EN
+              </button>
+            </div>
+
+            <a href="#contacto" class="btn-nav-cta">
+              <span data-i18n="nav_cta">Diagnóstico gratis</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
+            </a>
+
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              aria-label="Abrir menú"
+              class="mobile-menu-btn"
+            >
+              <svg
+                id="menu-icon-open"
+                width="20"
+                height="20"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                id="menu-icon-close"
+                class="hidden"
+                width="20"
+                height="20"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú Mobile -->
+      <div id="mobile-menu" class="mobile-menu hidden">
+        <a href="#servicios" data-i18n="nav_services" class="mobile-link"
+          >Servicios</a
+        >
+        <a href="#diferenciales" data-i18n="nav_why" class="mobile-link"
+          >Por qué Cosotech</a
+        >
+        <a href="#metodologia" data-i18n="nav_method" class="mobile-link"
+          >Metodología</a
+        >
+        <a href="#contacto" data-i18n="nav_contact" class="mobile-link"
+          >Contacto</a
+        >
+        <a href="#contacto" class="mobile-link mobile-cta">
+          <span data-i18n="nav_cta">Diagnóstico gratis</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <div class="ambient-orb-1"></div>
+      <div class="ambient-orb-2"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Columna Izquierda -->
+          <div class="hero-left">
+            <div class="hero-badge">
+              <span class="ping-dot"></span>
+              <span data-i18n="hero_badge"
+                >Automatización & Desarrollo de Software • Rosario, AR</span
+              >
+            </div>
+
+            <h1 data-i18n="hero_headline" class="hero-headline">
+              ¿Tenés ese <span class="highlight-coso">'coso'</span> en Excel o
+              en WhatsApp que te hace perder tres horas por día? Nosotros te lo
+              automatizamos.
+            </h1>
+
+            <!-- Nota explicativa cultural -->
+            <div id="coso-cultural-card" class="cultural-card">
+              <div class="cultural-card-inner">
+                <div class="cultural-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="cultural-header">
+                    <span data-i18n="coso_note_title" class="cultural-title"
+                      >¿Por qué "Cosotech"?</span
+                    >
+                    <span id="en-badge-pill" class="en-pill hidden"
+                      >Argentine Slang Note</span
+                    >
+                  </div>
+                  <p data-i18n="coso_note_body" class="cultural-body">
+                    En Argentina, <strong style="color: #fff">"coso"</strong> es
+                    esa planilla gigante, ese chat de WhatsApp interminable o
+                    esa tarea manual repetitiva que te saca tiempo todos los
+                    días. Nosotros agarramos ese "coso" y lo convertimos en
+                    software limpio y automático.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p data-i18n="hero_subtitle" class="hero-subtitle">
+              Somos dos estudiantes avanzados de Ingeniería en Sistemas que
+              construyen software a medida, bots con IA e integraciones reales
+              para PyMEs y estudios. Sin humo corporativo ni vueltas: hablás
+              directo con quienes diseñan y programan tu solución.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#contacto" class="btn-primary">
+                <span data-i18n="hero_cta_primary"
+                  >Charlemos 20 min gratis</span
+                >
+                <svg
+                  width="20"
+                  height="20"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </a>
+
+              <a href="#servicios" class="btn-secondary">
+                <span data-i18n="hero_cta_secondary">Ver qué resolvemos</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Visualizador de Flujo -->
+          <div>
+            <div class="pipeline-card">
+              <div class="pipeline-header">
+                <div class="window-dots">
+                  <span class="dot-pink"></span>
+                  <span class="dot-gray"></span>
+                  <span class="dot-gray"></span>
+                  <span class="pipeline-version"
+                    >cosotech-pipeline // v2.4</span
+                  >
+                </div>
+                <span data-i18n="mockup_status" class="status-badge"
+                  >AUTOMATIZADO</span
+                >
+              </div>
+
+              <!-- Paso 1 -->
+              <div class="flow-box">
+                <div class="flow-top">
+                  <span
+                    data-i18n="flow_step1_tag"
+                    class="tag-mono"
+                    style="color: var(--rose-400)"
+                    >ANTES • EL "COSO" MANUAL</span
+                  >
+                  <span
+                    data-i18n="flow_step1_time"
+                    style="
+                      font-size: 0.75rem;
+                      font-family: monospace;
+                      color: var(--zinc-500);
+                    "
+                    >~3 hs / día</span
+                  >
+                </div>
+                <p
+                  data-i18n="flow_step1_title"
+                  style="
+                    font-size: 0.875rem;
+                    font-weight: 700;
+                    color: var(--zinc-200);
+                  "
+                >
+                  Excel + Audios de WhatsApp + PDFs sueltos
+                </p>
+                <p
+                  data-i18n="flow_step1_desc"
+                  style="
+                    font-size: 0.75rem;
+                    color: var(--zinc-400);
+                    margin-top: 0.25rem;
+                  "
+                >
+                  Carga doble de datos, errores de tipeo y mensajes sin
+                  responder a tiempo.
+                </p>
+              </div>
+
+              <div class="flow-arrow-wrap">
+                <div class="flow-arrow">
+                  <svg
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Paso 2 -->
+              <div class="flow-box-burgundy">
+                <div class="flow-top">
+                  <span
+                    data-i18n="flow_step2_tag"
+                    class="tag-mono"
+                    style="color: var(--burgundy-300)"
+                    >MOTOR COSOTECH</span
+                  >
+                  <span
+                    style="
+                      font-size: 0.68rem;
+                      font-family: monospace;
+                      color: #fff;
+                      background: rgba(0, 0, 0, 0.28);
+                      padding: 0.15rem 0.5rem;
+                      border-radius: 0.35rem;
+                    "
+                    >IA + APIs + Python/Web</span
+                  >
+                </div>
+                <p
+                  data-i18n="flow_step2_title"
+                  style="font-size: 0.875rem; font-weight: 700; color: #fff"
+                >
+                  Lectura automática, validación y sincronización
+                </p>
+                <p
+                  data-i18n="flow_step2_desc"
+                  style="
+                    font-size: 0.75rem;
+                    color: rgba(255, 228, 230, 0.85);
+                    margin-top: 0.25rem;
+                  "
+                >
+                  Conectamos tus canales con tu base de datos y sistema de
+                  gestión sin intervención humana.
+                </p>
+              </div>
+
+              <div class="flow-arrow-wrap">
+                <div class="flow-arrow">
+                  <svg
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Paso 3 -->
+              <div class="flow-box-emerald">
+                <div class="flow-top">
+                  <span
+                    data-i18n="flow_step3_tag"
+                    class="tag-mono"
+                    style="color: var(--emerald-400)"
+                    >RESULTADO REAL</span
+                  >
+                  <span
+                    style="
+                      font-size: 0.72rem;
+                      font-weight: 700;
+                      color: var(--emerald-300);
+                      background: rgba(2, 44, 34, 0.85);
+                      border: 1px solid rgba(16, 185, 129, 0.3);
+                      padding: 0.15rem 0.6rem;
+                      border-radius: 9999px;
+                    "
+                    >24/7 Activo</span
+                  >
+                </div>
+                <p
+                  data-i18n="flow_step3_title"
+                  style="
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-size: 1rem;
+                    font-weight: 800;
+                    color: #fff;
+                  "
+                >
+                  3 horas diarias recuperadas
+                </p>
+                <p
+                  data-i18n="flow_step3_desc"
+                  style="
+                    font-size: 0.75rem;
+                    color: var(--zinc-400);
+                    margin-top: 0.25rem;
+                  "
+                >
+                  Datos ordenados en tiempo real y tu equipo enfocado en hacer
+                  crecer el negocio.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN SERVICIOS (4 CARDS EN BORDÓ) ==================== -->
+    <section id="servicios" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span data-i18n="services_eyebrow" class="eyebrow"
+            >Nuestros Servicios</span
+          >
+          <h2 data-i18n="services_title" class="section-title">
+            Soluciones prácticas para problemas cotidianos
+          </h2>
+          <p data-i18n="services_subtitle" class="section-subtitle">
+            No vendemos software enlatado que nadie usa. Construimos
+            herramientas puntuales que atacan los cuellos de botella de tu
+            operación.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="burgundy-card-featured">
+            <div>
+              <div class="card-top">
+                <div class="card-icon">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                    />
+                  </svg>
+                </div>
+                <span data-i18n="card1_badge" class="card-badge"
+                  >Entrada rápida</span
+                >
+              </div>
+
+              <h3 data-i18n="card1_title" class="card-title">
+                Automatización & Bots con IA
+              </h3>
+              <p data-i18n="card1_desc" class="card-desc">
+                Eliminamos las tareas repetitivas que consumen las horas más
+                valiosas de tu día con asistentes inteligentes y flujos
+                automáticos.
+              </p>
+
+              <ul class="card-list">
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card1_li1"
+                    >Bots de WhatsApp 24/7 para responder consultas, calificar
+                    clientes y agendar turnos.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card1_li2"
+                    >Extracción automática de datos de facturas, remitos y PDFs
+                    directo a Excel o CSV.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card1_li3"
+                    >Alertas automáticas y envío programado de reportes por mail
+                    o mensajería.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contacto" class="card-cta" style="color: #fff">
+              <span data-i18n="card1_cta">Quiero automatizar esto</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="burgundy-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" style="color: var(--burgundy-200)">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <span class="card-mono-tag">WEB APPS & CRMs</span>
+              </div>
+
+              <h3 data-i18n="card2_title" class="card-title">
+                Sistemas Web a Medida
+              </h3>
+              <p data-i18n="card2_desc" class="card-desc">
+                Cuando Excel ya no da abasto pero los sistemas comerciales son
+                rígidos o carísimos, desarrollamos tu propia plataforma web.
+              </p>
+
+              <ul class="card-list">
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card2_li1"
+                    >CRMs internos y paneles de gestión adaptados 100% a tu
+                    forma de trabajar.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card2_li2"
+                    >Portales de autogestión para clientes, pedidos, stock y
+                    seguimiento de estados.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card2_li3"
+                    >Sin licencias eternas por usuario: el sistema es tuyo y
+                    escala con tu equipo.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contacto" class="card-cta">
+              <span data-i18n="card2_cta">Cotizar sistema a medida</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="burgundy-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" style="color: var(--burgundy-200)">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+                    />
+                  </svg>
+                </div>
+                <span class="card-mono-tag">SYNC & APIs</span>
+              </div>
+
+              <h3 data-i18n="card3_title" class="card-title">
+                Integraciones & APIs
+              </h3>
+              <p data-i18n="card3_desc" class="card-desc">
+                Hacemos que tus herramientas actuales se hablen entre sí
+                automáticamente para terminar de una vez con el "copiar y
+                pegar".
+              </p>
+
+              <ul class="card-list">
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card3_li1"
+                    >Conectamos Tiendanube, MercadoLibre, sistemas de stock y
+                    planillas en tiempo real.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card3_li2"
+                    >Actualización masiva de listas de precios y disponibilidad
+                    sin carga manual.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card3_li3"
+                    >Integración con pasarelas de pago, facturación electrónica
+                    y Google Workspace.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contacto" class="card-cta">
+              <span data-i18n="card3_cta">Conectar mis herramientas</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="burgundy-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" style="color: var(--burgundy-200)">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    />
+                  </svg>
+                </div>
+                <span class="card-mono-tag">DATA & BI</span>
+              </div>
+
+              <h3 data-i18n="card4_title" class="card-title">
+                Tableros de Control (BI) & Datos
+              </h3>
+              <p data-i18n="card4_desc" class="card-desc">
+                Dejá de bucear en diez archivos distintos para saber cómo viene
+                el mes. Centralizamos tus números en un solo lugar claro.
+              </p>
+
+              <ul class="card-list">
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card4_li1"
+                    >Métricas claras de ventas, márgenes, cobranzas y rotación
+                    en tiempo real.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card4_li2"
+                    >Limpieza y unificación automática de planillas históricas
+                    desordenadas.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--burgundy-300);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span data-i18n="card4_li3"
+                    >Acceso desde el celular o la compu para decidir con datos
+                    concretos.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contacto" class="card-cta">
+              <span data-i18n="card4_cta">Ordenar mis datos</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN "¿POR QUÉ COSOTECH?" ==================== -->
+    <section id="diferenciales" class="section">
+      <div class="container">
+        <div class="why-grid">
+          <div>
+            <span data-i18n="why_eyebrow" class="eyebrow"
+              >¿Por qué Cosotech?</span
+            >
+            <h2
+              data-i18n="why_title"
+              class="section-title"
+              style="margin-bottom: 1.25rem"
+            >
+              Cercanía real y criterio técnico, sin vueltas.
+            </h2>
+            <p
+              data-i18n="why_desc"
+              style="color: var(--zinc-400); line-height: 1.65"
+            >
+              Somos dos estudiantes avanzados de Ingeniería en Sistemas
+              apasionados por resolver problemas reales. Combinamos formación
+              académica sólida con velocidad de ejecución para entregarte
+              soluciones que funcionan desde el día uno.
+            </p>
+
+            <div class="quote-box">
+              <p
+                data-i18n="why_quote"
+                style="
+                  font-size: 0.875rem;
+                  color: var(--burgundy-200);
+                  font-style: italic;
+                "
+              >
+                "No te vamos a hablar en difícil ni a venderte un sistema
+                gigante que no necesitás. Arrancamos por lo que hoy te hace
+                perder tiempo y lo resolvemos bien."
+              </p>
+              <p
+                data-i18n="why_quote_author"
+                style="
+                  font-size: 0.75rem;
+                  color: var(--burgundy-300);
+                  font-weight: 600;
+                  margin-top: 0.5rem;
+                "
+              >
+                — Co-fundadores de Cosotech
+              </p>
+            </div>
+          </div>
+
+          <div class="diff-list">
+            <div class="diff-item">
+              <div class="diff-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3
+                  data-i18n="diff1_title"
+                  style="
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-weight: 700;
+                    font-size: 1.25rem;
+                    color: #fff;
+                    margin-bottom: 0.4rem;
+                  "
+                >
+                  Trato directo con los creadores
+                </h3>
+                <p
+                  data-i18n="diff1_desc"
+                  style="
+                    font-size: 0.92rem;
+                    color: var(--zinc-400);
+                    line-height: 1.6;
+                  "
+                >
+                  Sin ejecutivos de cuenta ni intermediarios comerciales que
+                  prometen cosas imposibles. Hablás mano a mano con los
+                  estudiantes avanzados de sistemas que diseñan, programan y
+                  mantienen tu herramienta.
+                </p>
+              </div>
+            </div>
+
+            <div class="diff-item">
+              <div class="diff-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3
+                  data-i18n="diff2_title"
+                  style="
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-weight: 700;
+                    font-size: 1.25rem;
+                    color: #fff;
+                    margin-bottom: 0.4rem;
+                  "
+                >
+                  Cero humo técnico
+                </h3>
+                <p
+                  data-i18n="diff2_desc"
+                  style="
+                    font-size: 0.92rem;
+                    color: var(--zinc-400);
+                    line-height: 1.6;
+                  "
+                >
+                  Hablamos en criollo y entregamos resultados medibles en
+                  semanas, no meses. Trabajamos en etapas cortas para que veas
+                  avances reales desde la primera semana.
+                </p>
+              </div>
+            </div>
+
+            <div class="diff-item">
+              <div class="diff-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3
+                  data-i18n="diff3_title"
+                  style="
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-weight: 700;
+                    font-size: 1.25rem;
+                    color: #fff;
+                    margin-bottom: 0.4rem;
+                  "
+                >
+                  Arquitectura escalable
+                </h3>
+                <p
+                  data-i18n="diff3_desc"
+                  style="
+                    font-size: 0.92rem;
+                    color: var(--zinc-400);
+                    line-height: 1.6;
+                  "
+                >
+                  Código limpio, documentado y seguro. Construimos sobre bases
+                  sólidas para que lo que hoy empieza como una automatización
+                  puntual pueda crecer mañana junto con tu negocio.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== METODOLOGÍA EN 3 PASOS ==================== -->
+    <section id="metodologia" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span data-i18n="method_eyebrow" class="eyebrow"
+            >Cómo Trabajamos</span
+          >
+          <h2 data-i18n="method_title" class="section-title">
+            De ese "coso" manual a una solución andando en 3 pasos
+          </h2>
+          <p data-i18n="method_subtitle" class="section-subtitle">
+            Simple, transparente y sin compromisos eternos.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span
+                data-i18n="step1_badge"
+                style="
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                  color: var(--burgundy-300);
+                "
+                >20 minutos</span
+              >
+            </div>
+            <h3
+              data-i18n="step1_title"
+              style="
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 1.25rem;
+                color: #fff;
+                margin-bottom: 0.75rem;
+              "
+            >
+              Charla y diagnóstico sin cargo
+            </h3>
+            <p
+              data-i18n="step1_desc"
+              style="
+                font-size: 0.875rem;
+                color: var(--zinc-400);
+                line-height: 1.6;
+              "
+            >
+              Nos juntamos 20 minutos (virtual o presencial en Rosario) para ver
+              dónde se te está yendo el tiempo y detectar qué se puede
+              automatizar rápido.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span
+                data-i18n="step2_badge"
+                style="
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                  color: var(--zinc-400);
+                "
+                >Sin sorpresas</span
+              >
+            </div>
+            <h3
+              data-i18n="step2_title"
+              style="
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 1.25rem;
+                color: #fff;
+                margin-bottom: 0.75rem;
+              "
+            >
+              Prototipo rápido y presupuesto claro
+            </h3>
+            <p
+              data-i18n="step2_desc"
+              style="
+                font-size: 0.875rem;
+                color: var(--zinc-400);
+                line-height: 1.6;
+              "
+            >
+              Te mostramos una maqueta o flujo de prueba junto con un
+              presupuesto cerrado y tiempos concretos antes de que inviertas un
+              peso.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span
+                data-i18n="step3_badge"
+                style="
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                  color: var(--zinc-400);
+                "
+                >En producción</span
+              >
+            </div>
+            <h3
+              data-i18n="step3_title"
+              style="
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 1.25rem;
+                color: #fff;
+                margin-bottom: 0.75rem;
+              "
+            >
+              Implementación y soporte continuo
+            </h3>
+            <p
+              data-i18n="step3_desc"
+              style="
+                font-size: 0.875rem;
+                color: var(--zinc-400);
+                line-height: 1.6;
+              "
+            >
+              Dejamos todo funcionando en tu operación diaria, capacitamos a tu
+              equipo y seguimos cerca para mantener y mejorar el sistema.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section id="contacto" class="section">
+      <div class="container-narrow">
+        <div class="contact-banner">
+          <div class="contact-grid">
+            <div>
+              <span
+                data-i18n="contact_badge"
+                class="card-badge"
+                style="display: inline-block; margin-bottom: 1rem"
+                >Diagnóstico gratuito • 20 min</span
+              >
+              <h2
+                data-i18n="contact_title"
+                class="section-title"
+                style="margin-bottom: 1rem"
+              >
+                Contanos cuál es ese "coso" que te frena hoy.
+              </h2>
+              <p
+                data-i18n="contact_desc"
+                style="
+                  color: rgba(255, 228, 230, 0.85);
+                  font-size: 0.95rem;
+                  line-height: 1.6;
+                  margin-bottom: 1.5rem;
+                "
+              >
+                No hace falta que sepas de tecnología ni que tengas todo
+                definido. Escribinos en dos líneas qué tarea te saca tiempo y te
+                respondemos en el día.
+              </p>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.75rem;
+                  font-size: 0.875rem;
+                  color: rgba(255, 228, 230, 0.92);
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 0.75rem">
+                  <div
+                    style="
+                      width: 2rem;
+                      height: 2rem;
+                      border-radius: 0.5rem;
+                      background: rgba(255, 255, 255, 0.1);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      flex-shrink: 0;
+                    "
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <span>hola@cosotech.com.ar</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem">
+                  <div
+                    style="
+                      width: 2rem;
+                      height: 2rem;
+                      border-radius: 0.5rem;
+                      background: rgba(255, 255, 255, 0.1);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      flex-shrink: 0;
+                    "
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </div>
+                  <span data-i18n="contact_location"
+                    >Rosario, Argentina — Proyectos remotos para todo el
+                    mundo</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <form id="diagnostic-form" novalidate class="contact-form-box">
+                <div class="form-row-2">
+                  <div>
+                    <label
+                      for="nombre"
+                      data-i18n="form_name_label"
+                      class="form-label"
+                      >Nombre *</label
+                    >
+                    <input
+                      type="text"
+                      id="nombre"
+                      name="nombre"
+                      required
+                      placeholder="Ej. Martín Gómez"
+                      data-i18n-placeholder="form_name_ph"
+                      class="form-input"
+                    />
+                    <p data-i18n="err_name" class="error-msg hidden">
+                      Por favor ingresá tu nombre.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label
+                      for="empresa"
+                      data-i18n="form_company_label"
+                      class="form-label"
+                      >Empresa / Rubro *</label
+                    >
+                    <input
+                      type="text"
+                      id="empresa"
+                      name="empresa"
+                      required
+                      placeholder="Ej. Estudio contable, comercio, logística"
+                      data-i18n-placeholder="form_company_ph"
+                      class="form-input"
+                    />
+                    <p data-i18n="err_company" class="error-msg hidden">
+                      Indicá tu empresa o rubro.
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="contacto_dato"
+                    data-i18n="form_contact_label"
+                    class="form-label"
+                    >Email o WhatsApp *</label
+                  >
+                  <input
+                    type="text"
+                    id="contacto_dato"
+                    name="contacto_dato"
+                    required
+                    placeholder="Ej. +54 9 341 ... o martin@empresa.com"
+                    data-i18n-placeholder="form_contact_ph"
+                    class="form-input"
+                  />
+                  <p data-i18n="err_contact" class="error-msg hidden">
+                    Dejanos un mail o teléfono para responderte.
+                  </p>
+                </div>
+
+                <div>
+                  <label
+                    for="mensaje"
+                    data-i18n="form_coso_label"
+                    class="form-label"
+                    >¿Cuál es ese "coso" que querés automatizar? *</label
+                  >
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="3"
+                    required
+                    placeholder="Ej. Todos los días paso facturas PDF a un Excel a mano o respondo siempre lo mismo por WhatsApp..."
+                    data-i18n-placeholder="form_coso_ph"
+                    class="form-input"
+                    style="resize: none"
+                  ></textarea>
+                  <p data-i18n="err_msg" class="error-msg hidden">
+                    Contanos brevemente qué querés resolver.
+                  </p>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-submit">
+                  <span data-i18n="form_submit"
+                    >Enviar y coordinar charla gratis</span
+                  >
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
+                </button>
+
+                <div id="form-feedback" class="feedback-box hidden">
+                  <svg
+                    width="20"
+                    height="20"
+                    style="
+                      color: var(--emerald-400);
+                      flex-shrink: 0;
+                      margin-top: 2px;
+                    "
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <div>
+                    <p
+                      id="feedback-title"
+                      style="font-weight: 600; color: #fff"
+                    >
+                      ¡Mensaje recibido!
+                    </p>
+                    <p
+                      id="feedback-text"
+                      style="
+                        font-size: 0.75rem;
+                        color: rgba(167, 243, 208, 0.9);
+                        margin-top: 0.2rem;
+                      "
+                    ></p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER MINIMALISTA ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.55rem;
+                margin-bottom: 0.35rem;
+              "
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M23.5 11.2C19.2 8.2 13.0 9.6 10.2 14.3C7.4 19.0 9.1 25.1 13.8 27.9C17.8 30.3 22.8 29.4 25.8 26.1"
+                  stroke="#8A1B36"
+                  stroke-width="4.4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="16.2"
+                  y1="20.2"
+                  x2="26.8"
+                  y2="8.6"
+                  stroke="#A0A5A9"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="23.2"
+                  y1="5.4"
+                  x2="30.2"
+                  y2="11.8"
+                  stroke="#A0A5A9"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span
+                style="
+                  font-size: 1.25rem;
+                  line-height: 1;
+                  display: inline-flex;
+                  align-items: baseline;
+                "
+              >
+                <span class="logo-coso">Coso</span
+                ><span class="logo-tech">tech</span>
+              </span>
+            </div>
+            <p
+              data-i18n="footer_location"
+              style="font-size: 0.75rem; color: var(--zinc-400)"
+            >
+              Rosario, Argentina — Proyectos remotos para todo el mundo
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <a href="#servicios" data-i18n="nav_services">Servicios</a>
+            <a href="#diferenciales" data-i18n="nav_why">Por qué Cosotech</a>
+            <a href="#metodologia" data-i18n="nav_method">Metodología</a>
+            <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+          </div>
+
+          <div>
+            <p style="font-size: 0.75rem; color: var(--zinc-400)">
+              © <span id="year"></span> Cosotech.
+            </p>
+            <p
+              data-i18n="footer_disclaimer"
+              style="
+                font-size: 0.7rem;
+                color: var(--zinc-500);
+                margin-top: 0.2rem;
+              "
+            >
+              Desarrollado por estudiantes avanzados de Ingeniería en Sistemas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT: INTERNACIONALIZACIÓN ES/EN + FORMULARIO ==================== -->
+    <script>
+      const translations = {
+        es: {
+          nav_subtitle: 'Automatización & Desarrollo de Software',
+          nav_services: 'Servicios',
+          nav_why: 'Por qué Cosotech',
+          nav_method: 'Metodología',
+          nav_contact: 'Contacto',
+          nav_cta: 'Diagnóstico gratis',
+
+          hero_badge: 'Automatización & Desarrollo de Software • Rosario, AR',
+          hero_headline: `¿Tenés ese <span class="highlight-coso">'coso'</span> en Excel o en WhatsApp que te hace perder tres horas por día? Nosotros te lo automatizamos.`,
+          coso_note_title: '¿Por qué "Cosotech"?',
+          coso_note_body: `En Argentina, <strong style="color:#fff">"coso"</strong> es esa planilla gigante, ese chat de WhatsApp interminable o esa tarea manual repetitiva que te saca tiempo todos los días. Nosotros agarramos ese "coso" y lo convertimos en software limpio y automático.`,
+          hero_subtitle:
+            'Somos dos estudiantes avanzados de Ingeniería en Sistemas que construyen software a medida, bots con IA e integraciones reales para PyMEs y estudios. Sin humo corporativo ni vueltas: hablás directo con quienes diseñan y programan tu solución.',
+          hero_cta_primary: 'Charlemos 20 min gratis',
+          hero_cta_secondary: 'Ver qué resolvemos',
+
+          mockup_status: 'AUTOMATIZADO',
+          flow_step1_tag: 'ANTES • EL "COSO" MANUAL',
+          flow_step1_time: '~3 hs / día',
+          flow_step1_title: 'Excel + Audios de WhatsApp + PDFs sueltos',
+          flow_step1_desc:
+            'Carga doble de datos, errores de tipeo y mensajes sin responder a tiempo.',
+          flow_step2_tag: 'MOTOR COSOTECH',
+          flow_step2_title: 'Lectura automática, validación y sincronización',
+          flow_step2_desc:
+            'Conectamos tus canales con tu base de datos y sistema de gestión sin intervención humana.',
+          flow_step3_tag: 'RESULTADO REAL',
+          flow_step3_title: '3 horas diarias recuperadas',
+          flow_step3_desc:
+            'Datos ordenados en tiempo real y tu equipo enfocado en hacer crecer el negocio.',
+
+          services_eyebrow: 'Nuestros Servicios',
+          services_title: 'Soluciones prácticas para problemas cotidianos',
+          services_subtitle:
+            'No vendemos software enlatado que nadie usa. Construimos herramientas puntuales que atacan los cuellos de botella de tu operación.',
+
+          card1_badge: 'Entrada rápida',
+          card1_title: 'Automatización & Bots con IA',
+          card1_desc:
+            'Eliminamos las tareas repetitivas que consumen las horas más valiosas de tu día con asistentes inteligentes y flujos automáticos.',
+          card1_li1:
+            'Bots de WhatsApp 24/7 para responder consultas, calificar clientes y agendar turnos.',
+          card1_li2:
+            'Extracción automática de datos de facturas, remitos y PDFs directo a Excel o CSV.',
+          card1_li3:
+            'Alertas automáticas y envío programado de reportes por mail o mensajería.',
+          card1_cta: 'Quiero automatizar esto',
+
+          card2_title: 'Sistemas Web a Medida',
+          card2_desc:
+            'Cuando Excel ya no da abasto pero los sistemas comerciales son rígidos o carísimos, desarrollamos tu propia plataforma web.',
+          card2_li1:
+            'CRMs internos y paneles de gestión adaptados 100% a tu forma de trabajar.',
+          card2_li2:
+            'Portales de autogestión para clientes, pedidos, stock y seguimiento de estados.',
+          card2_li3:
+            'Sin licencias eternas por usuario: el sistema es tuyo y escala con tu equipo.',
+          card2_cta: 'Cotizar sistema a medida',
+
+          card3_title: 'Integraciones & APIs',
+          card3_desc:
+            'Hacemos que tus herramientas actuales se hablen entre sí automáticamente para terminar de una vez con el "copiar y pegar".',
+          card3_li1:
+            'Conectamos Tiendanube, MercadoLibre, sistemas de stock y planillas en tiempo real.',
+          card3_li2:
+            'Actualización masiva de listas de precios y disponibilidad sin carga manual.',
+          card3_li3:
+            'Integración con pasarelas de pago, facturación electrónica y Google Workspace.',
+          card3_cta: 'Conectar mis herramientas',
+
+          card4_title: 'Tableros de Control (BI) & Datos',
+          card4_desc:
+            'Dejá de bucear en diez archivos distintos para saber cómo viene el mes. Centralizamos tus números en un solo lugar claro.',
+          card4_li1:
+            'Métricas claras de ventas, márgenes, cobranzas y rotación en tiempo real.',
+          card4_li2:
+            'Limpieza y unificación automática de planillas históricas desordenadas.',
+          card4_li3:
+            'Acceso desde el celular o la compu para decidir con datos concretos.',
+          card4_cta: 'Ordenar mis datos',
+
+          why_eyebrow: '¿Por qué Cosotech?',
+          why_title: 'Cercanía real y criterio técnico, sin vueltas.',
+          why_desc:
+            'Somos dos estudiantes avanzados de Ingeniería en Sistemas apasionados por resolver problemas reales. Combinamos formación académica sólida con velocidad de ejecución para entregarte soluciones que funcionan desde el día uno.',
+          why_quote:
+            '"No te vamos a hablar en difícil ni a venderte un sistema gigante que no necesitás. Arrancamos por lo que hoy te hace perder tiempo y lo resolvemos bien."',
+          why_quote_author: '— Co-fundadores de Cosotech',
+
+          diff1_title: 'Trato directo con los creadores',
+          diff1_desc:
+            'Sin ejecutivos de cuenta ni intermediarios comerciales que prometen cosas imposibles. Hablás mano a mano con los estudiantes avanzados de sistemas que diseñan, programan y mantienen tu herramienta.',
+          diff2_title: 'Cero humo técnico',
+          diff2_desc:
+            'Hablamos en criollo y entregamos resultados medibles en semanas, no meses. Trabajamos en etapas cortas para que veas avances reales desde la primera semana.',
+          diff3_title: 'Arquitectura escalable',
+          diff3_desc:
+            'Código limpio, documentado y seguro. Construimos sobre bases sólidas para que lo que hoy empieza como una automatización puntual pueda crecer mañana junto con tu negocio.',
+
+          method_eyebrow: 'Cómo Trabajamos',
+          method_title:
+            'De ese "coso" manual a una solución andando en 3 pasos',
+          method_subtitle: 'Simple, transparente y sin compromisos eternos.',
+          step1_badge: '20 minutos',
+          step1_title: 'Charla y diagnóstico sin cargo',
+          step1_desc:
+            'Nos juntamos 20 minutos (virtual o presencial en Rosario) para ver dónde se te está yendo el tiempo y detectar qué se puede automatizar rápido.',
+          step2_badge: 'Sin sorpresas',
+          step2_title: 'Prototipo rápido y presupuesto claro',
+          step2_desc:
+            'Te mostramos una maqueta o flujo de prueba junto con un presupuesto cerrado y tiempos concretos antes de que inviertas un peso.',
+          step3_badge: 'En producción',
+          step3_title: 'Implementación y soporte continuo',
+          step3_desc:
+            'Dejamos todo funcionando en tu operación diaria, capacitamos a tu equipo y seguimos cerca para mantener y mejorar el sistema.',
+
+          contact_badge: 'Diagnóstico gratuito • 20 min',
+          contact_title: 'Contanos cuál es ese "coso" que te frena hoy.',
+          contact_desc:
+            'No hace falta que sepas de tecnología ni que tengas todo definido. Escribinos en dos líneas qué tarea te saca tiempo y te respondemos en el día.',
+          contact_location:
+            'Rosario, Argentina — Proyectos remotos para todo el mundo',
+
+          form_name_label: 'Nombre *',
+          form_name_ph: 'Ej. Martín Gómez',
+          form_company_label: 'Empresa / Rubro *',
+          form_company_ph: 'Ej. Estudio contable, comercio, logística',
+          form_contact_label: 'Email o WhatsApp *',
+          form_contact_ph: 'Ej. +54 9 341 ... o martin@empresa.com',
+          form_coso_label: '¿Cuál es ese "coso" que querés automatizar? *',
+          form_coso_ph:
+            'Ej. Todos los días paso facturas PDF a un Excel a mano o respondo siempre lo mismo por WhatsApp...',
+          form_submit: 'Enviar y coordinar charla gratis',
+
+          err_name: 'Por favor ingresá tu nombre.',
+          err_company: 'Indicá tu empresa o rubro.',
+          err_contact: 'Dejanos un mail o teléfono para responderte.',
+          err_msg: 'Contanos brevemente qué querés resolver.',
+
+          footer_location:
+            'Rosario, Argentina — Proyectos remotos para todo el mundo',
+          footer_disclaimer:
+            'Desarrollado por estudiantes avanzados de Ingeniería en Sistemas.',
+        },
+        en: {
+          nav_subtitle: 'Automation & Software Development',
+          nav_services: 'Services',
+          nav_why: 'Why Cosotech',
+          nav_method: 'How We Work',
+          nav_contact: 'Contact',
+          nav_cta: 'Free Diagnosis',
+
+          hero_badge: 'Automation & Software Development • Rosario, AR',
+          hero_headline: `Got that <span class="highlight-coso">'coso'</span> in Excel or WhatsApp wasting three hours of your day? We automate it for you.`,
+          coso_note_title: 'Why "Cosotech"?',
+          coso_note_body: `In Argentine Spanish, <strong style="color:#fff">"coso"</strong> is the universal word for <strong style="color:var(--burgundy-300)">"that thing"</strong> — that messy spreadsheet, manual WhatsApp workflow, or repetitive task you don't even have a name for yet. We take your "coso" and turn it into clean, automated software.`,
+          hero_subtitle:
+            'We are two senior Information Systems Engineering students building custom software, AI bots, and real integrations for SMBs and firms. No corporate fluff: you talk directly with the developers designing and coding your solution.',
+          hero_cta_primary: 'Book a free 20-min chat',
+          hero_cta_secondary: 'See what we solve',
+
+          mockup_status: 'AUTOMATED',
+          flow_step1_tag: 'BEFORE • THE MANUAL "COSO"',
+          flow_step1_time: '~3 hrs / day',
+          flow_step1_title: 'Messy Spreadsheets + WhatsApp + Loose PDFs',
+          flow_step1_desc:
+            'Double data entry, manual copy-pasting, and slow response times.',
+          flow_step2_tag: 'COSOTECH ENGINE',
+          flow_step2_title: 'Auto-parsing, validation & live sync',
+          flow_step2_desc:
+            'We connect your channels directly to your database and management tools with zero manual work.',
+          flow_step3_tag: 'REAL OUTCOME',
+          flow_step3_title: '3 hours saved every single day',
+          flow_step3_desc:
+            'Clean data in real time so your team can focus on growing the business.',
+
+          services_eyebrow: 'Our Services',
+          services_title: 'Practical engineering for everyday bottlenecks',
+          services_subtitle:
+            "We don't sell bloated off-the-shelf software. We build focused tools that solve the exact bottlenecks slowing your team down.",
+
+          card1_badge: 'Fast ROI',
+          card1_title: 'AI Automation & Smart Bots',
+          card1_desc:
+            'We eliminate repetitive tasks eating up your best hours with intelligent assistants and automated workflows.',
+          card1_li1:
+            '24/7 WhatsApp AI agents to answer inquiries, qualify leads, and book appointments.',
+          card1_li2:
+            'Automated data extraction from invoices, receipts, and PDFs straight into Excel or CSV.',
+          card1_li3:
+            'Scheduled alerts and automated reports delivered via email or messaging.',
+          card1_cta: 'Automate this workflow',
+
+          card2_title: 'Custom Web Applications',
+          card2_desc:
+            'When spreadsheets hit their limit and commercial ERPs are too rigid or overpriced, we build your own tailored web platform.',
+          card2_li1:
+            'Internal CRMs and operations dashboards built 100% around your workflow.',
+          card2_li2:
+            'Self-service portals for clients, orders, inventory, and status tracking.',
+          card2_li3:
+            'No endless per-seat licensing fees: you own your software as your team grows.',
+          card2_cta: 'Quote a custom web app',
+
+          card3_title: 'Integrations & APIs',
+          card3_desc:
+            'We make your existing tools talk to each other automatically so you can quit manual copy-pasting for good.',
+          card3_li1:
+            'Real-time sync across e-commerce platforms, inventory systems, and spreadsheets.',
+          card3_li2:
+            'Bulk price list and stock updates without manual data entry.',
+          card3_li3:
+            'Seamless connections with payment gateways, invoicing APIs, and Google Workspace.',
+          card3_cta: 'Connect my tools',
+
+          card4_title: 'BI Dashboards & Data Analytics',
+          card4_desc:
+            'Stop digging through ten different files just to see how the month is going. We centralize your KPIs in one clear view.',
+          card4_li1:
+            'Real-time metrics for sales, margins, cash flow, and inventory turnover.',
+          card4_li2:
+            'Automated cleaning and unification of messy historical spreadsheets.',
+          card4_li3:
+            'Mobile and desktop access so you can make decisions backed by live numbers.',
+          card4_cta: 'Organize my data',
+
+          why_eyebrow: 'Why Cosotech?',
+          why_title: 'Genuine closeness and technical rigor, zero fluff.',
+          why_desc:
+            'We are two senior Information Systems Engineering students passionate about solving real-world operational problems. We combine solid academic foundations with startup speed to ship tools that work from day one.',
+          why_quote:
+            '"We won\'t drown you in buzzwords or sell you an oversized system you don\'t need. We start with whatever is wasting your time today and fix it properly."',
+          why_quote_author: '— Cosotech Co-founders',
+
+          diff1_title: 'Direct access to the builders',
+          diff1_desc:
+            'No account executives or middlemen making impossible promises. You work directly with the senior systems students designing, coding, and maintaining your solution.',
+          diff2_title: 'Zero tech fluff',
+          diff2_desc:
+            'Plain-language communication and measurable results in weeks, not months. We ship in short cycles so you see working progress from week one.',
+          diff3_title: 'Scalable architecture',
+          diff3_desc:
+            "Clean, documented, and secure code. We build on solid engineering foundations so today's quick automation can grow alongside your business tomorrow.",
+
+          method_eyebrow: 'How We Work',
+          method_title: 'From manual "coso" to running software in 3 steps',
+          method_subtitle:
+            'Simple, transparent, and with zero lock-in contracts.',
+          step1_badge: '20 minutes',
+          step1_title: 'Free 20-minute diagnosis chat',
+          step1_desc:
+            'We hop on a quick 20-minute call to spot where your team is losing hours and identify high-impact automation wins.',
+          step2_badge: 'No surprises',
+          step2_title: 'Fast prototype & fixed quote',
+          step2_desc:
+            'We present a working mockup or proof-of-concept alongside a clear, fixed-scope quote and timeline before you commit.',
+          step3_badge: 'In production',
+          step3_title: 'Deployment & ongoing support',
+          step3_desc:
+            'We launch the solution into your daily workflow, onboard your team, and stay close to monitor and evolve the system.',
+
+          contact_badge: 'Free diagnosis • 20 min',
+          contact_title: 'Tell us about that "coso" slowing you down.',
+          contact_desc:
+            "You don't need a technical spec or everything figured out. Drop us two lines about what's wasting your time and we'll reply today.",
+          contact_location: 'Rosario, Argentina — Remote projects worldwide',
+
+          form_name_label: 'Your Name *',
+          form_name_ph: 'e.g. Martin Gomez',
+          form_company_label: 'Company / Industry *',
+          form_company_ph: 'e.g. Accounting firm, retail, logistics',
+          form_contact_label: 'Email or WhatsApp *',
+          form_contact_ph: 'e.g. martin@company.com or +1 ...',
+          form_coso_label: 'What is that "coso" you want to automate? *',
+          form_coso_ph:
+            'e.g. Every day I manually copy PDF invoices into Excel or answer the same WhatsApp questions...',
+          form_submit: 'Send & book free chat',
+
+          err_name: 'Please enter your name.',
+          err_company: 'Please enter your company or industry.',
+          err_contact: 'Please leave an email or phone number so we can reply.',
+          err_msg: "Briefly tell us what you'd like to automate.",
+
+          footer_location: 'Rosario, Argentina — Remote projects worldwide',
+          footer_disclaimer:
+            'Built by senior Information Systems Engineering students.',
+        },
+      };
+
+      let currentLang = 'es';
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        const btnEs = document.getElementById('btn-lang-es');
+        const btnEn = document.getElementById('btn-lang-en');
+        const culturalCard = document.getElementById('coso-cultural-card');
+        const enBadgePill = document.getElementById('en-badge-pill');
+
+        if (lang === 'en') {
+          btnEn.classList.add('active');
+          btnEs.classList.remove('active');
+          culturalCard.classList.add('en-highlight');
+          enBadgePill.classList.remove('hidden');
+        } else {
+          btnEs.classList.add('active');
+          btnEn.classList.remove('active');
+          culturalCard.classList.remove('en-highlight');
+          enBadgePill.classList.add('hidden');
+        }
+
+        const dict = translations[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) el.setAttribute('placeholder', dict[key]);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+          });
+        });
+
+        const form = document.getElementById('diagnostic-form');
+        const feedbackBox = document.getElementById('form-feedback');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          const fields = [
+            { id: 'nombre', check: (val) => val.trim().length >= 2 },
+            { id: 'empresa', check: (val) => val.trim().length >= 2 },
+            { id: 'contacto_dato', check: (val) => val.trim().length >= 5 },
+            { id: 'mensaje', check: (val) => val.trim().length >= 5 },
+          ];
+
+          fields.forEach((field) => {
+            const input = document.getElementById(field.id);
+            const errorEl = input.parentElement.querySelector('.error-msg');
+            if (!field.check(input.value)) {
+              isValid = false;
+              input.classList.add('invalid');
+              if (errorEl) errorEl.classList.remove('hidden');
+            } else {
+              input.classList.remove('invalid');
+              if (errorEl) errorEl.classList.add('hidden');
+            }
+          });
+
+          if (!isValid) return;
+
+          const nombreUsuario = document.getElementById('nombre').value.trim();
+          const contactoUsuario = document
+            .getElementById('contacto_dato')
+            .value.trim();
+
+          if (currentLang === 'en') {
+            feedbackTitle.textContent = 'Message received!';
+            feedbackText.textContent = `Thanks ${nombreUsuario}! One of Cosotech's co-founders will reach out to ${contactoUsuario} today to schedule your free 20-minute chat.`;
+          } else {
+            feedbackTitle.textContent = '¡Mensaje recibido!';
+            feedbackText.textContent = `¡Gracias ${nombreUsuario}! Uno de los co-fundadores de Cosotech te va a escribir hoy mismo a ${contactoUsuario} para coordinar la charla de 20 minutos.`;
+          }
+
+          feedbackBox.classList.remove('hidden');
+          form.reset();
+        });
+      });
+    </script>
+  </body>
+</html>
