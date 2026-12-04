@@ -242,6 +242,16 @@
         border: 1px solid var(--border-dark);
       }
 
+      .desktop-lang-switch {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        .desktop-lang-switch {
+          display: inline-flex;
+        }
+      }
+
       .lang-btn {
         padding: 0.375rem 0.625rem;
         border-radius: 0.5rem;
@@ -313,6 +323,10 @@
         background-color: var(--obsidian-900);
         border-bottom: 1px solid var(--border-dark);
         padding: 0.5rem 1rem 1.5rem;
+      }
+
+      .mobile-menu .nav-actions {
+        padding: 0.75rem 1rem 0;
       }
 
       .mobile-menu a {
@@ -790,6 +804,316 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 1.75rem;
+      }
+
+      .services-carousel-controls {
+        display: none;
+      }
+
+      .services-carousel-status {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        #servicios .section-header {
+          margin-bottom: 2.5rem;
+        }
+      }
+
+      @media (max-width: 1023px) {
+        .services-grid.is-carousel {
+          overflow-x: clip;
+          overflow-y: visible;
+          perspective: 1100px;
+          display: block;
+          position: relative;
+          transition: height 0.35s ease;
+        }
+
+        .services-grid.is-carousel > .service-slide {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          width: 82%;
+          transform-origin: center;
+          transition:
+            transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.35s ease,
+            box-shadow 0.35s ease;
+          backface-visibility: hidden;
+        }
+
+        .services-grid.is-carousel.is-sized > .service-slide {
+          height: 100%;
+        }
+
+        .services-grid.is-carousel > .service-slide {
+          padding: 1.25rem;
+        }
+
+        .services-grid.is-carousel > .service-slide .card-top {
+          display: none;
+        }
+
+        .services-grid.is-carousel > .service-slide .card-title {
+          margin-bottom: 0.5rem;
+          font-size: 1.3rem;
+        }
+
+        .services-grid.is-carousel > .service-slide .card-desc {
+          margin-bottom: 0.9rem;
+          font-size: 0.9rem;
+        }
+
+        .services-grid.is-carousel > .service-slide .card-list {
+          gap: 0.5rem;
+          margin-bottom: 1.15rem;
+          font-size: 0.82rem;
+        }
+
+        .services-grid.is-carousel > .service-slide.is-active {
+          z-index: 3;
+          opacity: 1;
+          transform: translateX(-50%) translateZ(36px);
+          box-shadow: 0 25px 55px -18px rgba(168, 32, 67, 0.7);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-next {
+          z-index: 2;
+          opacity: 0.72;
+          transform: translateX(-50%) translateX(18%) translateZ(-70px)
+            rotateY(-24deg) rotateZ(2deg) scale(0.86);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-previous {
+          z-index: 1;
+          opacity: 0.42;
+          transform: translateX(-50%) translateX(-23%) translateZ(-130px)
+            rotateY(28deg) rotateZ(-3deg) scale(0.78);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-hidden {
+          z-index: 0;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateX(-50%) translateZ(-180px) scale(0.72);
+        }
+
+        .services-grid.is-carousel > .services-carousel-controls {
+          position: absolute;
+          top: 50%;
+          right: 0;
+          left: 0;
+          z-index: 5;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 0.25rem;
+          transform: translateY(-50%);
+          pointer-events: none;
+        }
+
+        .services-carousel-arrow {
+          width: 2.25rem;
+          height: 2.25rem;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid rgba(244, 63, 94, 0.4);
+          border-radius: 9999px;
+          background: rgba(18, 14, 20, 0.94);
+          color: #ffffff;
+          cursor: pointer;
+          pointer-events: auto;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+          transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
+        }
+
+        .services-carousel-arrow:hover {
+          background-color: var(--burgundy-800);
+          transform: scale(1.06);
+        }
+
+        .services-carousel-arrow:focus-visible {
+          outline: 2px solid var(--burgundy-300);
+          outline-offset: 3px;
+        }
+
+        .services-carousel-status {
+          display: block;
+          min-width: 3.5rem;
+          margin: 1rem auto 0;
+          color: var(--zinc-300);
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-align: center;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+
+      @media (min-width: 768px) and (max-width: 1023px) {
+        .services-grid.is-carousel > .service-slide {
+          width: 64%;
+        }
+
+        .services-grid.is-carousel > .service-slide.is-next {
+          transform: translateX(-50%) translateX(30%) translateZ(-70px)
+            rotateY(-24deg) rotateZ(2deg) scale(0.86);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-previous {
+          transform: translateX(-50%) translateX(-30%) translateZ(-130px)
+            rotateY(28deg) rotateZ(-3deg) scale(0.78);
+        }
+      }
+
+      @media (max-width: 767px) {
+        .services-grid.is-carousel {
+          width: calc(100% + 2rem);
+          margin-left: -1rem;
+        }
+
+        .services-grid.is-carousel > .service-slide {
+          width: 75%;
+        }
+
+        .services-grid.is-carousel > .service-slide.is-next {
+          transform: translateX(-50%) translateX(23%) translateZ(-70px)
+            rotateY(-24deg) rotateZ(2deg) scale(0.86);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-previous {
+          transform: translateX(-50%) translateX(-30%) translateZ(-130px)
+            rotateY(28deg) rotateZ(-3deg) scale(0.78);
+        }
+
+        .services-grid.is-carousel > .services-carousel-controls {
+          padding: 0 1rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .services-grid.is-carousel {
+          display: block;
+          position: relative;
+          overflow-x: clip;
+          overflow-y: visible;
+          perspective: 1500px;
+          transition: height 0.35s ease;
+        }
+
+        .services-grid.is-carousel > .service-slide {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          width: 36%;
+          transform-origin: center;
+          transition:
+            transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.35s ease,
+            box-shadow 0.35s ease;
+          backface-visibility: hidden;
+        }
+
+        .services-grid.is-carousel.is-sized > .service-slide {
+          height: 100%;
+        }
+
+        .services-grid.is-carousel > .service-slide.is-active,
+        .services-grid.is-carousel > .service-slide.is-active-secondary {
+          z-index: 4;
+          opacity: 1;
+          box-shadow: 0 25px 55px -18px rgba(168, 32, 67, 0.58);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-active {
+          transform: translateX(-50%) translateX(-55%) translateZ(36px);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-active-secondary {
+          transform: translateX(-50%) translateX(55%) translateZ(36px);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-next {
+          z-index: 2;
+          opacity: 0.68;
+          transform: translateX(-50%) translateX(95%) translateZ(-120px)
+            rotateY(-24deg) rotateZ(2deg) scale(0.86);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-previous {
+          z-index: 1;
+          opacity: 0.42;
+          transform: translateX(-50%) translateX(-95%) translateZ(-120px)
+            rotateY(24deg) rotateZ(-2deg) scale(0.86);
+        }
+
+        .services-grid.is-carousel > .service-slide.is-hidden {
+          z-index: 0;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateX(-50%) translateZ(-180px) scale(0.72);
+        }
+
+        .services-grid.is-carousel > .services-carousel-controls {
+          position: absolute;
+          top: 50%;
+          right: 0;
+          left: 0;
+          z-index: 5;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 0.25rem;
+          transform: translateY(-50%);
+          pointer-events: none;
+        }
+
+        .services-grid.is-carousel .services-carousel-arrow {
+          width: 3rem;
+          height: 3rem;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid rgba(244, 63, 94, 0.4);
+          border-radius: 9999px;
+          background: rgba(18, 14, 20, 0.94);
+          color: #ffffff;
+          cursor: pointer;
+          pointer-events: auto;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        .services-grid.is-carousel .services-carousel-arrow:hover {
+          background-color: var(--burgundy-800);
+          transform: scale(1.06);
+        }
+
+        .services-grid.is-carousel .services-carousel-arrow:focus-visible {
+          outline: 2px solid var(--burgundy-300);
+          outline-offset: 3px;
+        }
+
+        .services-carousel-status {
+          display: block;
+          min-width: 3.5rem;
+          margin: 1rem auto 0;
+          color: var(--zinc-300);
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-align: center;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .services-grid.is-carousel,
+        .services-grid.is-carousel > .service-slide,
+        .services-carousel-arrow {
+          transition-duration: 0.01ms;
+        }
       }
 
       @media (min-width: 768px) {
@@ -1280,11 +1604,11 @@
             <div
               role="group"
               aria-label="Selector de idioma"
-              class="lang-switch"
+              class="lang-switch desktop-lang-switch"
             >
               <button
                 type="button"
-                id="btn-lang-es"
+                data-language="es"
                 class="lang-btn active"
                 onclick="setLanguage('es')"
               >
@@ -1292,7 +1616,7 @@
               </button>
               <button
                 type="button"
-                id="btn-lang-en"
+                data-language="en"
                 class="lang-btn"
                 onclick="setLanguage('en')"
               >
@@ -1362,6 +1686,26 @@
 
       <!-- Menú Mobile -->
       <div id="mobile-menu" class="mobile-menu hidden">
+        <div class="nav-actions">
+          <div role="group" aria-label="Selector de idioma" class="lang-switch">
+            <button
+              type="button"
+              data-language="es"
+              class="lang-btn active"
+              onclick="setLanguage('es')"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              data-language="en"
+              class="lang-btn"
+              onclick="setLanguage('en')"
+            >
+              EN
+            </button>
+          </div>
+        </div>
         <a href="#servicios" data-i18n="nav_services" class="mobile-link"
           >Servicios</a
         >
@@ -1397,7 +1741,9 @@
             </div>
 
             <h1 data-i18n="hero_headline" class="hero-headline">
-              Vos te ocupás de tu negocio. Nosotros resolvemos todos esos <span class="highlight-coso">'cosos'</span> de sistemas, soporte y tecnología que te traban el día.
+              Vos te ocupás de tu negocio. Nosotros resolvemos todos esos
+              <span class="highlight-coso">'cosos'</span> de sistemas, soporte y
+              tecnología que te traban el día.
             </h1>
 
             <!-- Nota explicativa cultural -->
@@ -1448,9 +1794,7 @@
 
             <div class="hero-buttons">
               <a href="#contacto" class="btn-primary">
-                <span data-i18n="hero_cta_primary"
-                  >Charlemos gratis</span
-                >
+                <span data-i18n="hero_cta_primary">Charlemos gratis</span>
                 <svg
                   width="20"
                   height="20"
@@ -1678,9 +2022,9 @@
           </p>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid" id="services-grid">
           <!-- Card 1 -->
-          <div class="burgundy-card-featured">
+          <div class="service-slide burgundy-card-featured">
             <div>
               <div class="card-top">
                 <div class="card-icon">
@@ -1812,7 +2156,7 @@
           </div>
 
           <!-- Card 2 -->
-          <div class="burgundy-card">
+          <div class="service-slide burgundy-card">
             <div>
               <div class="card-top">
                 <div class="card-icon" style="color: var(--burgundy-200)">
@@ -1941,7 +2285,7 @@
           </div>
 
           <!-- Card 3 -->
-          <div class="burgundy-card">
+          <div class="service-slide burgundy-card">
             <div>
               <div class="card-top">
                 <div class="card-icon" style="color: var(--burgundy-200)">
@@ -2071,7 +2415,7 @@
           </div>
 
           <!-- Card 4 -->
-          <div class="burgundy-card">
+          <div class="service-slide burgundy-card">
             <div>
               <div class="card-top">
                 <div class="card-icon" style="color: var(--burgundy-200)">
@@ -2198,6 +2542,64 @@
               </svg>
             </a>
           </div>
+          <div
+            class="services-carousel-controls"
+            role="group"
+            aria-label="Controles del carrusel de servicios"
+          >
+            <button
+              type="button"
+              class="services-carousel-arrow"
+              id="services-previous"
+              aria-label="Servicio anterior"
+              aria-controls="services-grid"
+            >
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="services-carousel-arrow"
+              id="services-next"
+              aria-label="Servicio siguiente"
+              aria-controls="services-grid"
+            >
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div
+          class="services-carousel-status"
+          id="services-carousel-status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          1 / 4
         </div>
       </div>
     </section>
@@ -2446,9 +2848,9 @@
                 line-height: 1.6;
               "
             >
-              Nos juntamos, virtual o presencial en Rosario, para ver
-              dónde se te está yendo el tiempo y detectar qué se puede
-              automatizar rápido.
+              Nos juntamos, virtual o presencial en Rosario, para ver dónde se
+              te está yendo el tiempo y detectar qué se puede automatizar
+              rápido.
             </p>
           </div>
 
@@ -2954,7 +3356,8 @@
           flow_step2_desc:
             'Conectamos tus canales con tu base de datos y sistema de gestión sin intervención humana.',
           flow_step3_tag: 'RESULTADO REAL',
-          flow_step3_title: 'Tiempo y libertad para enfocarte en lo que importa',
+          flow_step3_title:
+            'Tiempo y libertad para enfocarte en lo que importa',
           flow_step3_desc:
             'Datos ordenados en tiempo real y tu equipo enfocado en hacer crecer el negocio.',
 
@@ -3222,19 +3625,19 @@
         currentLang = lang;
         document.documentElement.lang = lang;
 
-        const btnEs = document.getElementById('btn-lang-es');
-        const btnEn = document.getElementById('btn-lang-en');
+        const btnEs = document.querySelectorAll('[data-language="es"]');
+        const btnEn = document.querySelectorAll('[data-language="en"]');
         const culturalCard = document.getElementById('coso-cultural-card');
         const enBadgePill = document.getElementById('en-badge-pill');
 
         if (lang === 'en') {
-          btnEn.classList.add('active');
-          btnEs.classList.remove('active');
+          btnEn.forEach((button) => button.classList.add('active'));
+          btnEs.forEach((button) => button.classList.remove('active'));
           culturalCard.classList.add('en-highlight');
           enBadgePill.classList.remove('hidden');
         } else {
-          btnEs.classList.add('active');
-          btnEn.classList.remove('active');
+          btnEs.forEach((button) => button.classList.add('active'));
+          btnEn.forEach((button) => button.classList.remove('active'));
           culturalCard.classList.remove('en-highlight');
           enBadgePill.classList.add('hidden');
         }
@@ -3249,6 +3652,8 @@
           const key = el.getAttribute('data-i18n-placeholder');
           if (dict[key]) el.setAttribute('placeholder', dict[key]);
         });
+
+        document.dispatchEvent(new Event('cosotech:languagechange'));
       }
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -3273,6 +3678,118 @@
             if (!mobileMenu.classList.contains('hidden')) toggleMenu();
           });
         });
+
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceCards = Array.from(
+          servicesGrid.querySelectorAll('.service-slide'),
+        );
+        const servicesSingleCardQuery = window.matchMedia(
+          '(max-width: 1023px)',
+        );
+        const servicesDesktopQuery = window.matchMedia('(min-width: 1024px)');
+        const servicesStatus = document.getElementById(
+          'services-carousel-status',
+        );
+        let activeServiceIndex = 0;
+
+        function updateServicesCarousel() {
+          const isSingleCardCarousel = servicesSingleCardQuery.matches;
+          const isDesktopCarousel = servicesDesktopQuery.matches;
+
+          if (!isSingleCardCarousel && !isDesktopCarousel) {
+            servicesGrid.classList.remove('is-carousel', 'is-sized');
+            servicesGrid.style.height = '';
+            serviceCards.forEach((card) => {
+              card.classList.remove(
+                'is-active',
+                'is-active-secondary',
+                'is-next',
+                'is-previous',
+                'is-hidden',
+              );
+              card.removeAttribute('aria-hidden');
+              card.querySelectorAll('a').forEach((link) => {
+                link.removeAttribute('tabindex');
+              });
+            });
+            return;
+          }
+
+          servicesGrid.classList.remove('is-sized');
+          servicesGrid.classList.add('is-carousel');
+          serviceCards.forEach((card, index) => {
+            const position =
+              (index - activeServiceIndex + serviceCards.length) %
+              serviceCards.length;
+            let state = 'is-hidden';
+            if (position === 0) {
+              state = 'is-active';
+            } else if (!isSingleCardCarousel && position === 1) {
+              state = 'is-active-secondary';
+            } else if (position === (isSingleCardCarousel ? 1 : 2)) {
+              state = 'is-next';
+            } else if (position === serviceCards.length - 1) {
+              state = 'is-previous';
+            }
+            const isVisibleCard =
+              position === 0 || (!isSingleCardCarousel && position === 1);
+
+            card.classList.remove(
+              'is-active',
+              'is-active-secondary',
+              'is-next',
+              'is-previous',
+              'is-hidden',
+            );
+            card.classList.add(state);
+            card.setAttribute('aria-hidden', String(!isVisibleCard));
+            card.querySelectorAll('a').forEach((link) => {
+              if (isVisibleCard) {
+                link.removeAttribute('tabindex');
+              } else {
+                link.setAttribute('tabindex', '-1');
+              }
+            });
+          });
+
+          const tallestCard = Math.max(
+            ...serviceCards.map((card) => card.offsetHeight),
+          );
+          servicesGrid.style.height = `${tallestCard}px`;
+          servicesGrid.classList.add('is-sized');
+          if (isSingleCardCarousel) {
+            servicesStatus.textContent = `${activeServiceIndex + 1} / ${serviceCards.length}`;
+          } else {
+            const secondServiceNumber =
+              ((activeServiceIndex + 1) % serviceCards.length) + 1;
+            servicesStatus.textContent = `${activeServiceIndex + 1}-${secondServiceNumber} / ${serviceCards.length}`;
+          }
+        }
+
+        function moveServicesCarousel(direction) {
+          activeServiceIndex =
+            (activeServiceIndex + direction + serviceCards.length) %
+            serviceCards.length;
+          updateServicesCarousel();
+        }
+
+        document
+          .getElementById('services-previous')
+          .addEventListener('click', () => moveServicesCarousel(-1));
+        document
+          .getElementById('services-next')
+          .addEventListener('click', () => moveServicesCarousel(1));
+        servicesSingleCardQuery.addEventListener(
+          'change',
+          updateServicesCarousel,
+        );
+        servicesDesktopQuery.addEventListener('change', updateServicesCarousel);
+        window.addEventListener('resize', updateServicesCarousel);
+        document.addEventListener(
+          'cosotech:languagechange',
+          updateServicesCarousel,
+        );
+        updateServicesCarousel();
 
         const form = document.getElementById('diagnostic-form');
         const feedbackBox = document.getElementById('form-feedback');
