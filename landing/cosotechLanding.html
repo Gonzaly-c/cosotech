@@ -799,7 +799,7 @@
         color: var(--zinc-400);
       }
 
-      /* ==================== SERVICIOS (4 CARDS EN BORDO) ==================== */
+      /* ==================== SERVICIOS (6 CARDS EN BORDO) ==================== */
       .services-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -807,10 +807,6 @@
       }
 
       .services-carousel-controls {
-        display: none;
-      }
-
-      .services-carousel-status {
         display: none;
       }
 
@@ -941,16 +937,6 @@
           outline-offset: 3px;
         }
 
-        .services-carousel-status {
-          display: block;
-          min-width: 3.5rem;
-          margin: 1rem auto 0;
-          color: var(--zinc-300);
-          font-size: 0.875rem;
-          font-weight: 600;
-          text-align: center;
-          font-variant-numeric: tabular-nums;
-        }
       }
 
       @media (min-width: 768px) and (max-width: 1023px) {
@@ -1096,16 +1082,6 @@
           outline-offset: 3px;
         }
 
-        .services-carousel-status {
-          display: block;
-          min-width: 3.5rem;
-          margin: 1rem auto 0;
-          color: var(--zinc-300);
-          font-size: 0.875rem;
-          font-weight: 600;
-          text-align: center;
-          font-variant-numeric: tabular-nums;
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1176,6 +1152,34 @@
         color: #ffffff;
       }
 
+      .service-label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.55rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(253, 164, 175, 0.35);
+        color: var(--burgundy-200);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .services-grid.is-carousel > .service-slide--first::after {
+        position: absolute;
+        bottom: 0.75rem;
+        left: 50%;
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.62);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+        content: '';
+        pointer-events: none;
+        transform: translateX(-50%);
+      }
+
       .card-badge {
         padding: 0.25rem 0.75rem;
         border-radius: 9999px;
@@ -1184,12 +1188,6 @@
         color: var(--burgundy-200);
         font-size: 0.75rem;
         font-weight: 600;
-      }
-
-      .card-mono-tag {
-        font-size: 0.75rem;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        color: rgba(253, 164, 175, 0.85);
       }
 
       .card-title {
@@ -2024,7 +2022,7 @@
 
         <div class="services-grid" id="services-grid">
           <!-- Card 1 -->
-          <div class="service-slide burgundy-card-featured">
+          <div class="service-slide service-slide--first burgundy-card-featured">
             <div>
               <div class="card-top">
                 <div class="card-icon">
@@ -2043,7 +2041,7 @@
                     />
                   </svg>
                 </div>
-                <span data-i18n="card1_badge" class="card-badge"
+                <span data-i18n="card1_badge" class="service-label"
                   >Entrada rápida</span
                 >
               </div>
@@ -2175,7 +2173,7 @@
                     />
                   </svg>
                 </div>
-                <span class="card-mono-tag">WEB APPS & CRMs</span>
+                <span class="service-label">WEB APPS & CRMs</span>
               </div>
 
               <h3 data-i18n="card2_title" class="card-title">
@@ -2304,7 +2302,7 @@
                     />
                   </svg>
                 </div>
-                <span class="card-mono-tag">SYNC & APIs</span>
+                <span class="service-label">SYNC & APIs</span>
               </div>
 
               <h3 data-i18n="card3_title" class="card-title">
@@ -2434,7 +2432,7 @@
                     />
                   </svg>
                 </div>
-                <span class="card-mono-tag">DATA & BI</span>
+                <span class="service-label">DATA & BI</span>
               </div>
 
               <h3 data-i18n="card4_title" class="card-title">
@@ -2542,6 +2540,215 @@
               </svg>
             </a>
           </div>
+          <!-- Card 5 -->
+          <div class="service-slide burgundy-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" style="color: var(--burgundy-200)">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 14v-3a9 9 0 0118 0v3M5 14h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 012-2zm12 0h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2a2 2 0 012-2z"
+                    />
+                  </svg>
+                </div>
+                <span data-i18n="card5_label" class="service-label"
+                  >SOPORTE TÉCNICO</span
+                >
+              </div>
+
+              <h3 data-i18n="card5_title" class="card-title">
+                Soporte técnico para tu día a día
+              </h3>
+              <p data-i18n="card5_desc" class="card-desc">
+                Te ayudamos a resolver problemas tecnológicos y mantener tus
+                equipos y herramientas funcionando.
+              </p>
+
+              <ul class="card-list">
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="color: var(--burgundy-300); flex-shrink: 0; margin-top: 2px"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="card5_li1"
+                    >Diagnóstico y resolución de problemas de computadoras y
+                    celulares.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="color: var(--burgundy-300); flex-shrink: 0; margin-top: 2px"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="card5_li2"
+                    >Configuración de programas, dispositivos, copias de
+                    seguridad y actualizaciones.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="color: var(--burgundy-300); flex-shrink: 0; margin-top: 2px"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="card5_li3"
+                    >Asistencia para redes, conectividad y herramientas de
+                    trabajo.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contacto" class="card-cta">
+              <span data-i18n="card5_cta">Necesito soporte técnico</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="service-slide burgundy-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" style="color: var(--burgundy-200)">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="3" y="4" width="18" height="13" rx="2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9 2.5-3 2 2 2.5-4 2 5" />
+                  </svg>
+                </div>
+                <span data-i18n="card6_label" class="service-label"
+                  >ASESORAMIENTO TECNOLÓGICO</span
+                >
+              </div>
+
+              <h3 data-i18n="card6_title" class="card-title">
+                Elegí bien tu próximo equipo
+              </h3>
+              <p data-i18n="card6_desc" class="card-desc">
+                Te orientamos para elegir tecnología que se ajuste a tus
+                necesidades, compatibilidad y presupuesto.
+              </p>
+
+              <ul class="card-list">
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="color: var(--burgundy-300); flex-shrink: 0; margin-top: 2px"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="card6_li1"
+                    >Celulares, computadoras, componentes de PC y periféricos.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="color: var(--burgundy-300); flex-shrink: 0; margin-top: 2px"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="card6_li2"
+                    >Comparación de opciones según uso, calidad y relación
+                    precio-beneficio.</span
+                  >
+                </li>
+                <li>
+                  <svg
+                    width="20"
+                    height="20"
+                    style="color: var(--burgundy-300); flex-shrink: 0; margin-top: 2px"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="card6_li3"
+                    >Orientación para redes, armado, compatibilidad y puesta a
+                    punto.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contacto" class="card-cta">
+              <span data-i18n="card6_cta">Ayudame a elegir</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
           <div
             class="services-carousel-controls"
             role="group"
@@ -2592,14 +2799,6 @@
               </svg>
             </button>
           </div>
-        </div>
-        <div
-          class="services-carousel-status"
-          id="services-carousel-status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          1 / 4
         </div>
       </div>
     </section>
@@ -3411,6 +3610,30 @@
             'Acceso desde el celular o la compu para decidir con datos concretos.',
           card4_cta: 'Ordenar mis datos',
 
+          card5_label: 'SOPORTE TÉCNICO',
+          card5_title: 'Soporte técnico para tu día a día',
+          card5_desc:
+            'Te ayudamos a resolver problemas tecnológicos y mantener tus equipos y herramientas funcionando.',
+          card5_li1:
+            'Diagnóstico y resolución de problemas de computadoras y celulares.',
+          card5_li2:
+            'Configuración de programas, dispositivos, copias de seguridad y actualizaciones.',
+          card5_li3:
+            'Asistencia para redes, conectividad y herramientas de trabajo.',
+          card5_cta: 'Necesito soporte técnico',
+
+          card6_label: 'ASESORAMIENTO TECNOLÓGICO',
+          card6_title: 'Elegí bien tu próximo equipo',
+          card6_desc:
+            'Te orientamos para elegir tecnología que se ajuste a tus necesidades, compatibilidad y presupuesto.',
+          card6_li1:
+            'Celulares, computadoras, componentes de PC y periféricos.',
+          card6_li2:
+            'Comparación de opciones según uso, calidad y relación precio-beneficio.',
+          card6_li3:
+            'Orientación para redes, armado, compatibilidad y puesta a punto.',
+          card6_cta: 'Ayudame a elegir',
+
           why_eyebrow: '¿Por qué Cosotech?',
           why_title: 'Cercanía real y criterio técnico, sin vueltas.',
           why_desc:
@@ -3556,6 +3779,30 @@
             'Mobile and desktop access so you can make decisions backed by live numbers.',
           card4_cta: 'Organize my data',
 
+          card5_label: 'TECHNICAL SUPPORT',
+          card5_title: 'Technical support for your day-to-day',
+          card5_desc:
+            'We help solve technology issues and keep your devices and tools working reliably.',
+          card5_li1:
+            'Troubleshooting for computers and smartphones.',
+          card5_li2:
+            'Setup for software, devices, backups, and updates.',
+          card5_li3:
+            'Help with networks, connectivity, and work tools.',
+          card5_cta: 'Get technical support',
+
+          card6_label: 'TECH ADVICE',
+          card6_title: 'Choose the right tech for you',
+          card6_desc:
+            'We help you choose technology that fits your needs, compatibility requirements, and budget.',
+          card6_li1:
+            'Phones, computers, PC components, and peripherals.',
+          card6_li2:
+            'Compare options based on your use, quality, and value for money.',
+          card6_li3:
+            'Guidance on networking, PC builds, compatibility, and setup.',
+          card6_cta: 'Help me choose',
+
           why_eyebrow: 'Why Cosotech?',
           why_title: 'Genuine closeness and technical rigor, zero fluff.',
           why_desc:
@@ -3687,9 +3934,6 @@
           '(max-width: 1023px)',
         );
         const servicesDesktopQuery = window.matchMedia('(min-width: 1024px)');
-        const servicesStatus = document.getElementById(
-          'services-carousel-status',
-        );
         let activeServiceIndex = 0;
 
         function updateServicesCarousel() {
@@ -3757,13 +4001,6 @@
           );
           servicesGrid.style.height = `${tallestCard}px`;
           servicesGrid.classList.add('is-sized');
-          if (isSingleCardCarousel) {
-            servicesStatus.textContent = `${activeServiceIndex + 1} / ${serviceCards.length}`;
-          } else {
-            const secondServiceNumber =
-              ((activeServiceIndex + 1) % serviceCards.length) + 1;
-            servicesStatus.textContent = `${activeServiceIndex + 1}-${secondServiceNumber} / ${serviceCards.length}`;
-          }
         }
 
         function moveServicesCarousel(direction) {
