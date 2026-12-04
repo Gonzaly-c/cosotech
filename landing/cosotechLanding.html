@@ -3900,10 +3900,7 @@
         },
       };
 
-      let currentLang = 'es';
-
       function setLanguage(lang) {
-        currentLang = lang;
         document.documentElement.lang = lang;
 
         const btnEs = document.querySelectorAll('[data-language="es"]');
@@ -4098,7 +4095,7 @@
             .getElementById('contacto_dato')
             .value.trim();
 
-          if (currentLang === 'en') {
+          if (document.documentElement.lang === 'en') {
             feedbackTitle.textContent = 'Message received!';
             feedbackText.textContent = `Thanks ${nombreUsuario}! One of Cosotech's founders will reach out to ${contactoUsuario} to schedule your free analysis.`;
           } else {
