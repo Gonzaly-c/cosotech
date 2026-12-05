@@ -102,8 +102,7 @@ window.COSOTECH_TRANSLATIONS = {
       'Diagnóstico y resolución de problemas de computadoras y celulares.',
     card5_li2:
       'Configuración de programas, dispositivos, copias de seguridad y actualizaciones.',
-    card5_li3:
-      'Asistencia para redes, conectividad y herramientas de trabajo.',
+    card5_li3: 'Asistencia para redes, conectividad y herramientas de trabajo.',
     card5_cta: 'Necesito soporte técnico',
 
     card6_label: 'ASESORAMIENTO TECNOLÓGICO',
@@ -208,10 +207,10 @@ window.COSOTECH_TRANSLATIONS = {
     f2_role: 'Fundador • Desarrollo Full-Stack, IA & Integraciones',
     f2_edu: 'Analista en Sistemas de Información — UTN FRRo',
     f2_bio:
-      'Analista en Sistemas de Información recibido de la UTN y desarrollador Full-Stack. Le gusta convertir procesos complicados en sistemas web a medida, con interfaces claras, APIs e integraciones confiables y flujos con IA que reducen el trabajo manual y se adaptan a cada equipo.',
+      'Analista Universitario de Sistemas de Información graduado de la UTN y Desarrollador Full-Stack. Transforma procesos complejos en sistemas web a medida mediante el relevamiento de requerimientos, interfaces claras, APIs confiables y flujos con IA que reducen el trabajo manual. Integra análisis de datos y Business Intelligence (Power BI, SQL, Python) para convertir datos operativos en decisiones estratégicas adaptadas a cada equipo.',
     f2_focus_label: 'Enfoque en Cosotech',
     f2_focus_text:
-      'Desarrollo de aplicaciones web a medida, agentes conversacionales con IA, conexión de APIs externas y despliegue productivo seguro.',
+      'Desarrollo de aplicaciones web a medida, business intelligence, agentes conversacionales con IA, conexión de APIs externas y despliegue productivo seguro.',
 
     founder_instagram: 'Instagram',
     founder_whatsapp: 'WhatsApp',
@@ -361,8 +360,7 @@ window.COSOTECH_TRANSLATIONS = {
     card6_li1: 'Phones, computers, PC components, and peripherals.',
     card6_li2:
       'Compare options based on your use, quality, and value for money.',
-    card6_li3:
-      'Guidance on networking, PC builds, compatibility, and setup.',
+    card6_li3: 'Guidance on networking, PC builds, compatibility, and setup.',
     card6_cta: 'Help me choose',
 
     // Why Cosotech
@@ -455,10 +453,10 @@ window.COSOTECH_TRANSLATIONS = {
     f2_role: 'Founder • Full-Stack Development, AI & Integrations',
     f2_edu: 'Information Systems Analyst — UTN FRRo',
     f2_bio:
-      'An Information Systems Analyst graduate from UTN and a Full-Stack Developer. He turns complicated processes into custom web systems with clear interfaces, reliable APIs and integrations, and AI-powered workflows that reduce manual work and adapt to each team.',
+      'An Information Systems Analyst graduate from UTN and a Full-Stack Developer. He turns complicated processes into custom web systems through requirements gathering, clear interfaces, reliable APIs, and AI-powered workflows that reduce manual work. He also integrates data analysis and Business Intelligence (Power BI, SQL, Python) to transform operational data into actionable insights tailored to each team.',
     f2_focus_label: 'Focus at Cosotech',
     f2_focus_text:
-      'Custom web application development, AI conversational agents, third-party API integrations, and secure production deployments.',
+      'Custom web application development, business intelligence, AI conversational agents, third-party API integrations, and secure production deployments.',
 
     founder_instagram: 'Instagram',
     founder_whatsapp: 'WhatsApp',

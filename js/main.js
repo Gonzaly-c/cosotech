@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateServicesCarousel();
   }
 
-  // 4. Carrusel individual de fundadores (solo presente en nosotros.html)
+  // 4. Perfiles de fundadores (solo presentes en nosotros.html)
   const foundersCarousel = document.getElementById('founders-carousel');
   if (foundersCarousel) {
     const founderCards = Array.from(
@@ -141,20 +141,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const founderStatus = document.getElementById('founders-carousel-status');
     const previousFounderBtn = document.getElementById('founders-previous');
     const nextFounderBtn = document.getElementById('founders-next');
+    const mobileFoundersQuery = window.matchMedia('(max-width: 767px)');
     let activeFounderIndex = 0;
     let autoRotationTimer;
     let resumeRotationTimer;
     let isPointerOverCarousel = false;
+    let isTouchActive = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
     let isCarouselFocused = false;
 
     function updateFoundersCarousel() {
+      const isMobileCarousel = mobileFoundersQuery.matches;
+
       founderCards.forEach((card, index) => {
-        const isActive = index === activeFounderIndex;
-        card.classList.toggle('is-active', isActive);
-        card.classList.toggle('is-hidden', !isActive);
-        card.setAttribute('aria-hidden', String(!isActive));
+        const isActive = !isMobileCarousel || index === activeFounderIndex;
+        const isPeek =
+          isMobileCarousel &&
+          index === (activeFounderIndex + 1) % founderCards.length;
+        const isVisible = !isMobileCarousel || isActive || isPeek;
+        card.classList.toggle(
+          'is-active',
+          isMobileCarousel ? isActive : true,
+        );
+        card.classList.toggle('is-peek', isPeek);
+        card.classList.toggle('is-hidden', !isVisible);
+        card.setAttribute('aria-hidden', String(isMobileCarousel && !isActive));
         card.querySelectorAll('a').forEach((link) => {
-          if (isActive) {
+          if (!isMobileCarousel || isActive) {
             link.removeAttribute('tabindex');
           } else {
             link.setAttribute('tabindex', '-1');
@@ -169,6 +183,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       foundersCarousel.classList.remove('is-sized');
+      if (!isMobileCarousel) {
+        foundersCarousel.style.height = '';
+        return;
+      }
+
       const tallestCardHeight = Math.max(
         ...founderCards.map((card) => card.offsetHeight),
       );
@@ -184,30 +203,51 @@ document.addEventListener('DOMContentLoaded', () => {
     function startAutoRotation() {
       if (
         autoRotationTimer ||
+        !mobileFoundersQuery.matches ||
         isPointerOverCarousel ||
+        isTouchActive ||
         isCarouselFocused ||
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
         return;
       }
       autoRotationTimer = window.setInterval(() => {
-        activeFounderIndex = (activeFounderIndex + 1) % founderCards.length;
-        updateFoundersCarousel();
-      }, 6500);
+        moveFounder(1, false);
+      }, 5000);
     }
 
     function pauseAfterManualNavigation() {
       stopAutoRotation();
       window.clearTimeout(resumeRotationTimer);
-      resumeRotationTimer = window.setTimeout(startAutoRotation, 6500);
+      resumeRotationTimer = window.setTimeout(startAutoRotation, 5000);
     }
 
-    function moveFounder(direction) {
+    function moveFounder(direction, shouldPause = true) {
       activeFounderIndex =
         (activeFounderIndex + direction + founderCards.length) %
         founderCards.length;
+      const incomingCard = founderCards[activeFounderIndex];
+      incomingCard.classList.remove('is-turning');
       updateFoundersCarousel();
-      pauseAfterManualNavigation();
+      if (mobileFoundersQuery.matches) {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          function clearTurningState(event) {
+            if (event.target === incomingCard) {
+              incomingCard.classList.remove('is-turning');
+              incomingCard.removeEventListener(
+                'animationend',
+                clearTurningState,
+              );
+            }
+          }
+
+          incomingCard.addEventListener('animationend', clearTurningState);
+          window.requestAnimationFrame(() => {
+            incomingCard.classList.add('is-turning');
+          });
+        }
+        if (shouldPause) pauseAfterManualNavigation();
+      }
     }
 
     if (previousFounderBtn) {
@@ -225,6 +265,32 @@ document.addEventListener('DOMContentLoaded', () => {
       isPointerOverCarousel = false;
       window.clearTimeout(resumeRotationTimer);
       startAutoRotation();
+    });
+    carouselInteractionArea.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch' && mobileFoundersQuery.matches) {
+        isTouchActive = true;
+        touchStartX = event.clientX;
+        touchStartY = event.clientY;
+        stopAutoRotation();
+      }
+    });
+    carouselInteractionArea.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch' && isTouchActive) {
+        const deltaX = event.clientX - touchStartX;
+        const deltaY = event.clientY - touchStartY;
+        isTouchActive = false;
+        if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          moveFounder(deltaX < 0 ? 1 : -1);
+        } else {
+          startAutoRotation();
+        }
+      }
+    });
+    carouselInteractionArea.addEventListener('pointercancel', (event) => {
+      if (event.pointerType === 'touch' && isTouchActive) {
+        isTouchActive = false;
+        startAutoRotation();
+      }
     });
     carouselInteractionArea.addEventListener('focusin', () => {
       isCarouselFocused = true;
@@ -247,10 +313,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     window.addEventListener('resize', updateFoundersCarousel);
-    document.addEventListener(
-      'cosotech:languagechange',
-      updateFoundersCarousel,
-    );
+    mobileFoundersQuery.addEventListener('change', () => {
+      updateFoundersCarousel();
+      if (mobileFoundersQuery.matches) {
+        startAutoRotation();
+      } else {
+        stopAutoRotation();
+      }
+    });
+    document.addEventListener('cosotech:languagechange', updateFoundersCarousel);
     foundersCarousel.querySelectorAll('img').forEach((image) => {
       image.addEventListener('load', updateFoundersCarousel);
     });
